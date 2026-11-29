@@ -10,7 +10,7 @@ and get the whole thing as a plain, fast, accessible document.
 **Jay W. Snyder** — AI Engineer · Business Builder · Game Developer
 Owner, [Dazzle Divas Cleaning](https://www.dazzledivascleaning.com/) · Director of
 Sales, Marketing & Technology, [SkyRun Daytona Vacation Rentals](https://skyrun.com/daytona/) ·
-Founder, Hacktivate Nation.
+Founder, Hacktivate Nation Studios.
 
 ---
 
@@ -260,3 +260,7 @@ Update it whenever something material changes.
 
 MIT for the code. The written content, résumé and business details are Jay W.
 Snyder's.
+
+---
+
+**Hacktivate Nation Studios** · [Games & devlogs](https://hacktivatenation.itch.io/) · [YouTube](https://www.youtube.com/@hacktivatenation) · [Build updates on X](https://x.com/Hacktivate16708)
