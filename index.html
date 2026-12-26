@@ -1,114 +1,444 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#05060b" />
-
-    <title>Jay W. Snyder — AI Engineer, Business Builder, Game Developer</title>
-    <meta
-      name="description"
-      content="Jay W. Snyder builds AI systems that make real businesses more money. Owner of Dazzle Divas Cleaning, Director of Sales, Marketing & Technology at SkyRun Daytona. Explore an interactive Three.js portfolio — or read the written brief."
-    />
-    <link rel="canonical" href="https://knotz3d-portfolio.vercel.app/" />
-    <meta name="author" content="Jay W. Snyder" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jay W. Snyder — SIGNAL" />
-    <meta
-      property="og:description"
-      content="An interactive, playable portfolio. AI engineering, business operations and game development from Daytona Beach, Florida."
-    />
-    <meta property="og:url" content="https://knotz3d-portfolio.vercel.app/" />
-    <meta property="og:image" content="https://knotz3d-portfolio.vercel.app/og.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jay W. Snyder — AI Engineer, Business Builder, Game Developer" />
-    <meta property="og:site_name" content="Jay W. Snyder — SIGNAL" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jay W. Snyder — SIGNAL" />
-    <meta
-      name="twitter:description"
-      content="An interactive, playable portfolio. AI engineering, business operations and game development from Daytona Beach, Florida."
-    />
-    <meta name="twitter:image" content="https://knotz3d-portfolio.vercel.app/og.jpg" />
-
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a12'/%3E%3Cpath d='M8 22 L16 8 L24 22 Z' fill='none' stroke='%234de1c1' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='17' r='2.4' fill='%23ff3d81'/%3E%3C/svg%3E" />
-
-    <!--
-      Fonts are self-hosted from /fonts and declared in src/styles/fonts.css.
-      The two faces the interface is built out of are preloaded here because
-      they are what the first paint is made of: the display face carries the
-      name on the title card and the mono face carries the entire HUD.
-    -->
-    <link rel="preload" as="font" type="font/woff2" href="./fonts/space-grotesk-700.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="./fonts/jetbrains-mono-400.woff2" crossorigin />
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f4ee">
+    <title>Jay W. Snyder — AI engineer, business owner &amp; game developer</title>
+    <meta name="description" content="I build AI tools for Dazzle Divas Cleaning, lead sales, marketing and technology at SkyRun Daytona, and make games at Hacktivate Nation Studios. Explore my work.">
+    <link rel="canonical" href="https://knotz3d-portfolio.vercel.app/">
+    <link rel="ai-catalog" href="./ai-catalog.json">
+    <link rel="alternate" type="application/json" title="Public project index" href="./projects.json">
+    <meta name="author" content="Jay W. Snyder">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jay W. Snyder — Selected works">
+    <meta property="og:description" content="AI engineering, business operations and independent games from Daytona Beach, Florida.">
+    <meta property="og:url" content="https://knotz3d-portfolio.vercel.app/">
+    <meta property="og:image" content="https://knotz3d-portfolio.vercel.app/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jay W. Snyder’s name beside a custom arcade console showing a pixel-art coastal drive.">
+    <meta property="og:site_name" content="Jay W. Snyder">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jay W. Snyder — Selected works">
+    <meta name="twitter:description" content="AI engineering, business operations and independent games from Daytona Beach, Florida.">
+    <meta name="twitter:image" content="https://knotz3d-portfolio.vercel.app/og.jpg">
+    <link rel="icon" type="image/svg+xml" href="./mark.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/archivo.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/inter-400.woff2" crossorigin>
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="./images/console.webp"
+      imagesrcset="images/console-mobile.webp 752w, images/console-small.webp 950w, images/console.webp 1800w"
+      imagesizes="(max-width: 760px) 100vw, (min-width: 1850px) 1050px, 57vw">
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          body .mast .menu-toggle { display: none; }
+          body .mast .contact-link { margin-right: 0; }
+          body .mast { height: auto; flex-wrap: wrap; padding-top: 15px; }
+          body .mast nav { display: flex; flex-direction: row; position: static; order: 1; width: 100%; box-shadow: none; padding: 8px 0; gap: 25px; }
+          body .mast nav a { font: 550 16px var(--sans); letter-spacing: -.025em; }
+        }
+      </style>
+    </noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Jay W. Snyder",
-        "alternateName": "KnotEnvy",
-        "jobTitle": "AI Engineer, Business Builder, Game Developer",
+        "alternateName": ["Knotz", "KnotEnvy"],
         "email": "mailto:jwsnyder@gmail.com",
-        "telephone": "+1-386-301-5775",
         "url": "https://knotz3d-portfolio.vercel.app/",
+        "jobTitle": ["AI engineer", "Business owner", "Game developer"],
         "sameAs": [
           "https://github.com/KnotEnvy",
-          "https://www.linkedin.com/in/jay-snyder-3b1a9b1b1/",
-          "https://www.dazzledivascleaning.com/"
+          "https://www.linkedin.com/in/jay-snyder-3b1a9b1b1/"
         ],
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Daytona Beach",
-          "addressRegion": "FL",
-          "addressCountry": "US"
+          "addressLocality": "Daytona Beach", "addressRegion": "FL", "addressCountry": "US"
         },
         "worksFor": [
-          { "@type": "Organization", "name": "SkyRun Daytona Vacation Rentals" },
           { "@type": "Organization", "name": "Dazzle Divas Cleaning", "url": "https://www.dazzledivascleaning.com/" },
-          { "@type": "Organization", "name": "Hacktivate Nation" }
+          { "@type": "Organization", "name": "SkyRun Daytona Vacation Rentals", "url": "https://skyrun.com/daytona/" },
+          { "@type": "Organization", "name": "Hacktivate Nation Studios", "url": "https://hacktivatenation.itch.io/" }
         ],
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Central Florida" },
-        "knowsAbout": [
-          "Artificial Intelligence Engineering",
-          "Large Language Model Applications",
-          "Retrieval Augmented Generation",
-          "Three.js and WebGL",
-          "Game Development",
-          "Business Operations",
-          "Vacation Rental Management"
-        ]
+        "knowsAbout": ["Artificial intelligence", "Business operations", "Hospitality", "Independent game development"]
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-C_2VbWkf.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-Z4IPvQxA.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-SJbJIRVz.css">
+    <script type="module" crossorigin src="./assets/index-B4Sy1Yqf.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-B5U0W3t5.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CidQiKa4.css">
+    <link rel="stylesheet" crossorigin href="./assets/site-3AC8Liah.css">
   </head>
-  <body>
-    <canvas id="stage" aria-hidden="true"></canvas>
+  <body id="top">
+    <a class="skip" href="#work">Skip to selected work</a>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="logo" viewBox="0 0 88 48">
+        <path fill="currentColor" d="M22 3h14v28c0 8-6 14-14 14H3V33h14c3 0 5-2 5-5zM51 3h26v11H54v5h14q7 0 7 7v7q0 12-12 12H34V34h27v-5H47q-7 0-7-7v-7q0-12 11-12" transform="translate(7) skewX(-11)" />
+        <path fill="#ff511f" d="M76 34h11v11H76z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"/>
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/>
+      </symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+        <path d="M2 12h20M4 6.2q8 3 16 0M4 17.8q8-3 16 0"/>
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5 5 19"/>
+      </symbol>
+      <symbol id="pixel" viewBox="0 0 18 17">
+        <path fill="currentColor" d="M2 5h2V3h2v3h2V4h2V2h2V0h2v3h1v2h2v3h1v5h-2v2h-2v2h-3v-2H7v2H4v-2H2v-2H0V8h2z"/>
+        <path fill="#1d1d1b" d="M5 9h2v3H5zm6 0h2v3h-2z"/>
+      </symbol>
+      <symbol id="controller" viewBox="0 0 24 16">
+        <path fill="currentColor" fill-rule="evenodd" d="M4 0h5v2h6V0h5v2h2v4h2v8h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0V6h2V2h2zM5 5v2H3v2h2v2h2V9h2V7H7V5zm13 0v2h2V5zm-3 3v2h2V8z"/>
+      </symbol>
+      <symbol id="cycle" viewBox="0 0 24 24">
+        <path d="M21 4v6h-6M3 20v-6h6M21 10a9.4 9.4 0 0 0-17-3M3 14a9.4 9.4 0 0 0 17 3"/>
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2"/>
+        <path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+      </symbol>
+      <symbol id="done" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6"/>
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4 10V4h6m10 6V4h-6M4 14v6h6m10-6v6h-6"/>
+      </symbol>
+    </svg>
 
-    <a class="skip" href="#brief">Skip the game — read the written brief</a>
 
-    <div id="ui"></div>
+    <header class="mast wrap">
+      <a href="#top" class="brand" aria-label="Jay W. Snyder, home"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#arcade">Arcade <svg aria-hidden="true"><use href="#controller"/></svg></a>
+      </nav>
+      <a class="button dark contact-link" href="#contact">Let’s talk <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </header>
 
-    <noscript>
-      <div class="noscript">
-        <h1>Jay W. Snyder</h1>
-        <p>
-          AI Engineer · Business Builder · Game Developer — Daytona Beach, Florida. Owner of Dazzle Divas Cleaning and
-          Director of Sales, Marketing &amp; Technology at SkyRun Daytona Vacation Rentals.
-        </p>
-        <p>
-          This portfolio is an interactive WebGL experience and needs JavaScript. Reach me directly at
-          <a href="mailto:jwsnyder@gmail.com">jwsnyder@gmail.com</a> or
-          <a href="tel:+13863015775">(386) 301-5775</a>, or browse the code at
-          <a href="https://github.com/KnotEnvy">github.com/KnotEnvy</a>.
-        </p>
+    <main>
+      <section class="intro wrap" aria-labelledby="name">
+        <div class="intro-copy">
+          <div class="location micro">
+            <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+            <span>Daytona Beach, FL</span>
+            <span class="location-dash"></span>
+            <time data-local-time>Eastern Time</time>
+            <a class="print-only" href="https://knotz3d-portfolio.vercel.app/">knotz3d-portfolio.vercel.app</a>
+          </div>
+          <h1 id="name">
+            <span>Jay W.<svg aria-hidden="true" class="sprite"><use href="#pixel"/></svg></span>
+            <span>Snyder<span class="period" aria-hidden="true">.</span></span>
+          </h1>
+          <p>I run Dazzle Divas Cleaning, build AI tools for my crew, and make indie games as Knotz.</p>
+          <div class="intro-links">
+            <a href="#work" class="button orange">Explore work <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/KnotEnvy" class="quiet-link">GitHub <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <button type="button" class="cabinet" data-play disabled aria-label="K-01 arcade console showing a coastal drive" aria-haspopup="dialog">
+            <img class="hardware" src="./images/console.webp" width="1800" height="1620"
+              srcset="images/console-mobile.webp 752w, images/console-small.webp 950w, images/console.webp 1800w"
+              sizes="(max-width: 760px) 100vw, (min-width: 1850px) 1050px, 57vw" alt="" fetchpriority="high">
+            <span class="lever" aria-hidden="true"></span>
+            <span class="crt" aria-hidden="true"><canvas width="320" height="236"></canvas></span>
+            <span class="led" aria-hidden="true"></span>
+            <span class="play-note" aria-hidden="true">Play me!
+              <svg viewBox="0 0 92 64" fill="none">
+                <path d="M6 4c8 33 55 21 44 4-8-12-40 23 33 46M73 39c3 4 9 13 11 16-6-1-15-1-21 1" />
+              </svg>
+            </span>
+          </button>
+          <noscript><p class="static-note">Enable JavaScript to play Coast Run.</p></noscript>
+        </div>
+      </section>
+      <section class="work wrap section" id="work" aria-labelledby="work-title">
+        <div class="work-head">
+          <h2 id="work-title">Selected work<span class="period">.</span></h2>
+          <div class="filters" aria-label="Filter projects" role="group" hidden>
+            <button type="button" aria-pressed="true">All</button>
+            <button type="button" aria-pressed="false">AI</button>
+            <button type="button" aria-pressed="false">Business</button>
+            <button type="button" aria-pressed="false">Games</button>
+          </div>
+        </div>
+        <div class="projects">
+    <article class="project-tile" data-tags="Games">
+      <div class="cover art-civic"><img class="key-art" src="./images/civic.webp" alt="The sun rises over the harbor and high-rises in Civic Shadows." loading="lazy" decoding="async"
+    width="1600" height="900" sizes="(max-width: 432px) calc(100vw - 48px), (max-width: 760px) 89vw, (min-width: 1845px) 795px, 43vw"
+    srcset="images/thumbs/civic-640.webp 640w, images/thumbs/civic-1000.webp 1000w, images/civic.webp 1600w"></div>
+      <a class="caption" href="./work/civic-shadows.html">
+        <div>
+          <h3>Civic Shadows</h3>
+          <p>3D city builder<span class="in-progress">In development</span></p>
+          <p class="print-only">A city builder where your decisions make the local paper and residents write to you at city hall.</p>
+        </div>
+        <span class="tile-arrow"><svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <span class="serial" aria-hidden="true">01</span>
+    </article>
+    <article class="project-tile" data-tags="AI Business">
+      <div class="cover art-dazzle">
+        <div class="job-photo">
+          <img class="key-art" src="./images/dazzle.webp" alt="Two towel swans and a welcome card on a freshly turned bed at a Volusia County rental." loading="lazy" decoding="async"
+    width="1220" height="915" sizes="(max-width: 760px) 42vw, (min-width: 1845px) 374px, 21vw"
+    srcset="images/thumbs/dazzle-352.webp 352w, images/thumbs/dazzle-688.webp 688w, images/dazzle.webp 1220w">
+          <span aria-hidden="true">Guest ready!</span>
+        </div>
+        <div class="job-card" aria-hidden="true">
+          <div><img src="./images/butterfly.svg" width="42" height="42" loading="lazy" alt="">Dazzle Divas<span>Cleaning Hub</span></div>
+          <strong>Turnover complete</strong>
+          <span><i></i> Room checklist</span>
+          <span><i></i> Photos uploaded</span>
+          <span><i></i> Inspection approved</span>
+        </div></div>
+      <a class="caption" href="./work/dazzle-divas.html">
+        <div>
+          <h3>Dazzle Divas Cleaning Hub</h3>
+          <p>AI dispatch for my cleaning crew</p>
+          <p class="print-only">My cleaning crew has a few hours between guests. I built our field app and AI assistant around that window.</p>
+        </div>
+        <span class="tile-arrow"><svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <span class="serial" aria-hidden="true">02</span>
+    </article>
+    <article class="project-tile" data-tags="Business">
+      <div class="cover art-skyrun"><img class="coast-bg" src="./images/thumbs/shore.webp" width="136" height="142" alt="" loading="lazy">
+        <div class="window-frame"><img class="key-art" src="./images/skyrun.webp" alt="The 2026 SkyRun rental owner study on the Daytona Beach coast." loading="lazy" decoding="async"
+    width="1680" height="1108" sizes="(max-width: 760px) 66vw, (min-width: 1845px) 588px, 32vw"
+    srcset="images/thumbs/skyrun-520.webp 520w, images/thumbs/skyrun-928.webp 928w, images/skyrun.webp 1680w"></div></div>
+      <a class="caption" href="./work/skyrun-daytona.html">
+        <div>
+          <h3>SkyRun Daytona</h3>
+          <p>Owner research &amp; editorial</p>
+          <p class="print-only">A seven-question study for rental owners and a pair of stories about the people behind a five-star stay.</p>
+        </div>
+        <span class="tile-arrow"><svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <span class="serial" aria-hidden="true">03</span>
+    </article>
+    <article class="project-tile" data-tags="Games">
+      <div class="cover art-axxon"><img class="key-art" src="./images/axxon.webp" alt="A fighter threads a field of asteroids outside an orbital fortress." loading="lazy" decoding="async"
+    width="1600" height="900" sizes="(max-width: 432px) calc(100vw - 48px), (max-width: 760px) 89vw, (min-width: 1845px) 795px, 43vw"
+    srcset="images/thumbs/axxon-640.webp 640w, images/thumbs/axxon-1000.webp 1000w, images/axxon.webp 1600w"></div>
+      <a class="caption" href="./work/knotzaxxon.html">
+        <div>
+          <h3>KNOTZAXXON</h3>
+          <p>3D arcade shooter</p>
+          <p class="print-only">Three cameras, one orbital fortress. The trick to flying through a gap is watching your shadow.</p>
+        </div>
+        <span class="tile-arrow"><svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <span class="serial" aria-hidden="true">04</span>
+    </article>
+    <article class="project-tile" data-tags="AI">
+      <div class="cover art-studio"><div class="art-beam" aria-hidden="true"></div><div class="window-frame"><img class="key-art" src="./images/studio.webp" alt="The Art Lab editing workspace with a desert landscape open next to the filter controls." loading="lazy" decoding="async"
+    width="1680" height="1108" sizes="(max-width: 760px) 63vw, (min-width: 1845px) 557px, 31vw"
+    srcset="images/thumbs/studio-520.webp 520w, images/thumbs/studio-928.webp 928w, images/studio.webp 1680w"></div></div>
+      <a class="caption" href="./work/art-lab.html">
+        <div>
+          <h3>Nano Banana Art Lab</h3>
+          <p>AI image editor</p>
+          <p class="print-only">An image studio that keeps the prompt, the artwork and the editable type together through the final export.</p>
+        </div>
+        <span class="tile-arrow"><svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <span class="serial" aria-hidden="true">05</span>
+    </article>
+    <article class="project-tile" data-tags="Games">
+      <div class="cover art-relic"><img class="key-art" src="./images/relic.webp" alt="A flooded stone courtyard shrouded in mist in the Tape One playtest." loading="lazy" decoding="async"
+    width="1440" height="810" sizes="(max-width: 432px) calc(100vw - 48px), (max-width: 760px) 89vw, (min-width: 1845px) 795px, 43vw"
+    srcset="images/thumbs/relic-640.webp 640w, images/thumbs/relic-1000.webp 1000w, images/relic.webp 1440w"><div class="finder" aria-hidden="true"><span>TAPE 01</span><span>1991</span></div></div>
+      <a class="caption" href="./work/relic-hunted.html">
+        <div>
+          <h3>RELIC: HUNTED</h3>
+          <p>Cinematic survival game</p>
+          <p class="print-only">My first game jam took me to a jungle in 1991, with a tape nobody remembers filming and a lens that reveals hidden clues.</p>
+        </div>
+        <span class="tile-arrow"><svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <span class="serial" aria-hidden="true">06</span>
+    </article></div>
+        <p class="sr-only filter-result" role="status"></p>
+      </section>
+      <section class="about wrap section" id="about" aria-labelledby="about-title">
+        <div class="about-copy">
+          <div class="about-head">
+            <h2 id="about-title">About me<span class="period">.</span></h2>
+            <a class="quiet-link profile-download" href="./jay-snyder.pdf" download="Jay-Snyder-Profile.pdf" aria-label="Profile PDF, download Jay Snyder’s one-page introduction">
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Profile PDF
+            </a>
+          </div>
+          <p>When a checkout runs late and the next guests are already on the road, my phone rings. A lot of my software starts with calls like that.</p>
+          <p>I’m Jay. I’ve run a cleaning business on Florida’s Atlantic coast since 2018. I build AI tools with my crew in mind, work with vacation rental owners at SkyRun, and make games under the name Knotz.</p>
+          <ul class="roles">
+            <li><a href="https://www.dazzledivascleaning.com/">
+              <span>Dazzle Divas Cleaning<small>Owner</small></span>
+              <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg>
+            </a></li>
+            <li><a href="https://skyrun.com/daytona/">
+              <span>SkyRun Daytona Vacation Rentals<small>Director of Sales, Marketing &amp; Technology</small></span>
+              <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg>
+            </a></li>
+            <li><a href="https://hacktivatenation.itch.io/">
+              <span>Hacktivate Nation Studios<small>Founder &amp; game developer</small></span>
+              <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg>
+            </a></li>
+          </ul>
+        </div>
+        <div class="album">
+          <div class="prints">
+            <span class="print" data-depth="2">
+              <img loading="lazy" decoding="async" src="./images/city-lights.webp"
+                srcset="images/thumbs/city-lights.webp 448w, images/city-lights.webp 720w"
+                sizes="(max-width: 760px) 56vw, (min-width: 1850px) 486px, 26vw" width="720" height="720" alt="Night over the towers of Civic Shadows, my city builder in development.">
+              <span>Civic Shadows</span>
+            </span>
+            <span class="print" data-depth="1">
+              <img loading="lazy" decoding="async" src="./images/crabs.webp"
+                srcset="images/thumbs/crabs.webp 448w, images/crabs.webp 680w"
+                sizes="(max-width: 760px) 56vw, (min-width: 1850px) 486px, 26vw" width="680" height="680" alt="Two folded towel crabs on the bed at a Dazzle Divas turnover.">
+              <span>Turnover day!</span>
+            </span>
+            <span class="print" data-depth="0">
+              <img loading="lazy" decoding="async" src="./images/beach.webp" width="426" height="452" alt="A palm tree at sunset in a SkyRun Daytona editorial image.">
+              <span>Daytona Beach, FL</span>
+            </span>
+            <button class="flip" disabled type="button" aria-describedby="photo-label">
+              <span class="sr-only">Next photo</span>
+              <svg class="icon" aria-hidden="true"><use href="#cycle"/></svg>
+              <span class="counter">1 / 3</span>
+            </button>
+          </div>
+          <img class="keys" src="./images/keys.webp" width="790" height="869" alt="" loading="lazy" decoding="async">
+          <span class="sr-only" id="photo-label" role="status"></span>
+        </div>
+      </section>
+
+      <section class="arcade" id="arcade" aria-labelledby="arcade-title">
+        <div class="wrap">
+          <div class="arcade-head">
+            <h2 id="arcade-title">The arcade<span class="period">.</span></h2>
+            <p><svg aria-hidden="true"><use href="#controller"/></svg> Pick a cartridge to play.</p>
+          </div>
+          <div class="games">
+      <a class="cartridge signal-cart" id="signal" href="./signal.html">
+        <span class="shell" aria-hidden="true">
+          <img src="./images/cartridge.webp" alt="" loading="lazy" width="740" height="740">
+          <span class="sticker"><img src="./images/signal-label.webp" alt="" width="690" height="388" loading="lazy"><b>SIGNAL</b></span>
+        </span>
+        <span class="game-label">
+          <span>SIGNAL<small>3D rail shooter</small></span>
+          <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg>
+        </span>
+      </a>
+      <a class="cartridge pacific-cart" id="pacific" href="https://knotenvy.github.io/KnotzHardDrivin/">
+        <span class="shell" aria-hidden="true">
+          <img src="./images/cartridge.webp" alt="" loading="lazy" width="740" height="740">
+          <span class="sticker"><img src="./images/pacific.webp" alt="" width="960" height="617" loading="lazy"><b>Pacific <i>Run</i></b></span>
+        </span>
+        <span class="game-label">
+          <span>Pacific Run<small>Time trial racing</small></span>
+          <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg>
+        </span>
+      </a>
+      <a class="cartridge storm-cart" id="storm" href="https://knotenvy.github.io/Knotz2026/">
+        <span class="shell" aria-hidden="true">
+          <img src="./images/cartridge.webp" alt="" loading="lazy" width="740" height="740">
+          <span class="sticker"><img src="./images/storm.webp" alt="" width="540" height="900" loading="lazy"><b>2026 <i>Storm Atlas</i></b></span>
+        </span>
+        <span class="game-label">
+          <span>2026: Storm Atlas<small>Vertical shooter</small></span>
+          <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg>
+        </span>
+      </a>
+      <button class="cartridge coast-cart" id="coast" type="button" data-play aria-haspopup="dialog" hidden>
+        <span class="shell" aria-hidden="true">
+          <img src="./images/cartridge.webp" alt="" loading="lazy" width="740" height="740">
+          <span class="sticker"><img src="./images/coast-run.webp" alt="" width="320" height="236" loading="lazy"><b>Coast Run</b></span>
+        </span>
+        <span class="game-label">
+          <span>Coast Run<small>30-second drive</small></span>
+          <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg>
+        </span>
+      </button></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-main">
+          <h2 id="contact-title"><a href="mailto:jwsnyder@gmail.com">Let’s talk<span>.</span><svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a></h2>
+          <div class="contact-info">
+            <div class="email">
+              <a href="mailto:jwsnyder@gmail.com">jwsnyder@gmail.com</a>
+              <button type="button" title="Copy email" aria-label="Copy email address" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+              </button>
+              <span class="copy-result" role="status"></span>
+            </div>
+            <nav aria-label="Social profiles">
+              <a class="quiet-link" href="https://www.linkedin.com/in/jay-snyder-3b1a9b1b1/">LinkedIn<svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="quiet-link" href="https://github.com/KnotEnvy">GitHub<svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="quiet-link" href="https://hacktivatenation.itch.io/">itch.io<svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="quiet-link" href="https://www.youtube.com/@hacktivatenation">YouTube<svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </nav>
+          </div>
+        </div>
+        <div class="colophon">
+          <span>© <span data-year>2026</span> Jay W. Snyder</span>
+          <span class="micro">Daytona Beach, FL <time data-local-time>Eastern Time</time></span>
+          <a class="quiet-link" href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
-    </noscript>
-
+    </footer>
+    <dialog id="game" class="game" aria-labelledby="game-title" aria-describedby="game-help">
+      <div class="game-head">
+        <h2 id="game-title"><svg aria-hidden="true"><use href="#pixel"/></svg>Coast Run</h2>
+        <div class="game-options">
+          <button type="button" data-sfx aria-pressed="false">Sound off</button>
+          <button type="button" data-pause>Pause</button>
+          <button type="button" data-close aria-label="Close game" class="close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+        </div>
+      </div>
+      <div class="race">
+        <canvas width="320" height="236" aria-label="Three-lane coastal drive" aria-describedby="game-help" tabindex="0"></canvas>
+        <div class="game-cover" hidden>
+          <h3>Paused</h3>
+          <p></p>
+          <button class="button orange" type="button">Resume</button>
+        </div>
+      </div>
+      <div class="game-controls">
+        <button type="button" class="steer" aria-label="Steer left" data-direction="-1">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <p id="game-help">Dodge cars. Collect stars.<br><span>Use the arrow keys or tap either side.</span></p>
+        <button type="button" class="steer" aria-label="Steer right" data-direction="1">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <p class="game-status sr-only" role="status"></p>
+    </dialog>
+    <dialog class="game-error" aria-labelledby="error-title" aria-describedby="error-help">
+      <h2 id="error-title">Coast Run couldn’t load.</h2>
+      <p id="error-help">Check your connection and reload the page to try again.</p>
+      <form method="dialog">
+        <button type="submit" class="button dark">Back to the portfolio</button>
+      </form>
+    </dialog>
   </body>
 </html>

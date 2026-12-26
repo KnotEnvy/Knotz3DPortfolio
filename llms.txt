@@ -1,0 +1,21 @@
+# Jay W. Snyder
+
+> I run Dazzle Divas Cleaning, lead sales, marketing and technology at SkyRun Daytona Vacation Rentals, and make independent games as Knotz at Hacktivate Nation Studios.
+
+The dispatch and type editor demos run locally with sample data. The in-game images for Civic Shadows show work in progress.
+
+## Selected work
+
+- [Civic Shadows](https://knotz3d-portfolio.vercel.app/work/civic-shadows.html) — In development. A city builder where your decisions make the local paper and residents write to you at city hall.
+- [Dazzle Divas Cleaning Hub](https://knotz3d-portfolio.vercel.app/work/dazzle-divas.html) — In use at Dazzle Divas Cleaning. My cleaning crew has a few hours between guests. I built our field app and AI assistant around that window.
+- [SkyRun Daytona](https://knotz3d-portfolio.vercel.app/work/skyrun-daytona.html) — Survey open · Two articles published. A seven-question study for rental owners and a pair of stories about the people behind a five-star stay.
+- [KNOTZAXXON](https://knotz3d-portfolio.vercel.app/work/knotzaxxon.html) — Public browser playtest. Three cameras, one orbital fortress. The trick to flying through a gap is watching your shadow.
+- [Nano Banana Art Lab](https://knotz3d-portfolio.vercel.app/work/art-lab.html) — Source available. An image studio that keeps the prompt, the artwork and the editable type together through the final export.
+- [RELIC: HUNTED](https://knotz3d-portfolio.vercel.app/work/relic-hunted.html) — Windows jam build · CP10. My first game jam took me to a jungle in 1991, with a tape nobody remembers filming and a lens that reveals hidden clues. These images show the later Tape One playtest. The Windows download is the original jam build and includes flashing lights and sudden loud sounds.
+
+## About
+
+- [Profile and current roles](https://knotz3d-portfolio.vercel.app/#about)
+- [One-page profile](https://knotz3d-portfolio.vercel.app/jay-snyder.pdf)
+- [Contact and social links](https://knotz3d-portfolio.vercel.app/#contact)
+- [Public project index in JSON](https://knotz3d-portfolio.vercel.app/projects.json)

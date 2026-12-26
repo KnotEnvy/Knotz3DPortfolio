@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#04050a">
+    <title>SIGNAL — A rail shooter by Jay W. Snyder</title>
+    <meta name="description" content="Fly six sectors of a Three.js rail shooter and read the field notes behind its flight controls, rendering and sound.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a12'/%3E%3Cpath d='M8 22 L16 8 L24 22 Z' fill='none' stroke='%234de1c1' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='17' r='2.4' fill='%23ff3d81'/%3E%3C/svg%3E">
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/space-grotesk-400.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/jetbrains-mono-400.woff2" crossorigin>
+    <script type="module" crossorigin src="./assets/signal-jE5C3YZy.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-B5U0W3t5.js">
+    <link rel="stylesheet" crossorigin href="./assets/signal-C8mMrQhU.css">
+  </head>
+  <body>
+    <a class="skip" href="#brief" hidden>Skip the game and read the field notes</a>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div id="ui"></div>
+    <main class="boot">
+      <a class="exit" href="./#signal">← Portfolio</a>
+      <button class="boot__sound" type="button" aria-label="Game sound" hidden></button>
+      <div class="boot__inner">
+        <header>
+          <p class="boot__eyebrow">A rail shooter by Jay W. Snyder</p>
+          <h1>
+            <span class="sr-only">SIGNAL</span>
+            <svg viewBox="0 0 654 105" fill="currentColor" aria-hidden="true">
+              <g transform="translate(18 0) skewX(-10)">
+                <path d="M14 0H107V21H24V40H93L107 54V88L91 104H0V83H83V62H14L0 48V14Z"/>
+                <path d="M121 0H146V104H121Z"/>
+                <path d="M178 0H272V21H184V83H248V62H211V42H272V104H178L160 86V18Z"/>
+                <path d="M286 0H311L375 70V0H399V104H375L310 34V104H286Z"/>
+                <path fill-rule="evenodd" d="M408 104L461 0H490L543 104H515L506 84H447L437 104ZM457 64H496L476 23Z"/>
+                <path d="M550 0H575V83H635V104H550Z"/>
+              </g>
+            </svg>
+          </h1>
+          <p class="boot__pitch">Clear six sectors. Break the nodes. Recover the signal.</p>
+        </header>
+        <div>
+          <div class="boot__actions" hidden>
+            <button class="btn btn--primary btn--lg" id="launch" type="button">Launch</button>
+            <button class="btn btn--lg" id="guide" type="button">Field notes</button>
+          </div>
+          <noscript>Enable JavaScript to play.</noscript>
+          <p class="boot__hint" role="status"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

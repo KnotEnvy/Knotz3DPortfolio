@@ -1,0 +1,85 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:knotz3d-portfolio.vercel.app:projects",
+      "displayName": "Jay W. Snyder’s public project index",
+      "representativeQueries": [
+        "What AI tools has Jay Snyder built for his cleaning business?",
+        "Which games by Knotz are playable and which are in development?",
+        "Where can I find Jay’s work for SkyRun Daytona?"
+      ],
+      "type": "application/vnd.oai.openapi+json",
+      "data": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "Jay W. Snyder’s public project index",
+          "version": "1.0.0"
+        },
+        "servers": [
+          {
+            "url": "https://knotz3d-portfolio.vercel.app"
+          }
+        ],
+        "paths": {
+          "/projects.json": {
+            "get": {
+              "operationId": "listProjects",
+              "summary": "List Jay W. Snyder’s selected projects, roles, availability and case study links.",
+              "responses": {
+                "200": {
+                  "description": "Public project index in portfolio order.",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "url",
+                            "categories",
+                            "summary",
+                            "role",
+                            "status"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "categories": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "summary": {
+                              "type": "string"
+                            },
+                            "role": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "string"
+                            },
+                            "notice": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

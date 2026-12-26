@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Civic Shadows",
+    "url": "https://knotz3d-portfolio.vercel.app/work/civic-shadows.html",
+    "categories": [
+      "Games"
+    ],
+    "summary": "A city builder where your decisions make the local paper and residents write to you at city hall.",
+    "role": "Game design & development",
+    "status": "In development"
+  },
+  {
+    "name": "Dazzle Divas Cleaning Hub",
+    "url": "https://knotz3d-portfolio.vercel.app/work/dazzle-divas.html",
+    "categories": [
+      "AI",
+      "Business"
+    ],
+    "summary": "My cleaning crew has a few hours between guests. I built our field app and AI assistant around that window.",
+    "role": "Owner & developer",
+    "status": "In use at Dazzle Divas Cleaning"
+  },
+  {
+    "name": "SkyRun Daytona",
+    "url": "https://knotz3d-portfolio.vercel.app/work/skyrun-daytona.html",
+    "categories": [
+      "Business"
+    ],
+    "summary": "A seven-question study for rental owners and a pair of stories about the people behind a five-star stay.",
+    "role": "Director of Sales, Marketing & Technology",
+    "status": "Survey open · Two articles published"
+  },
+  {
+    "name": "KNOTZAXXON",
+    "url": "https://knotz3d-portfolio.vercel.app/work/knotzaxxon.html",
+    "categories": [
+      "Games"
+    ],
+    "summary": "Three cameras, one orbital fortress. The trick to flying through a gap is watching your shadow.",
+    "role": "Game design & development",
+    "status": "Public browser playtest"
+  },
+  {
+    "name": "Nano Banana Art Lab",
+    "url": "https://knotz3d-portfolio.vercel.app/work/art-lab.html",
+    "categories": [
+      "AI"
+    ],
+    "summary": "An image studio that keeps the prompt, the artwork and the editable type together through the final export.",
+    "role": "Product design & development",
+    "status": "Source available"
+  },
+  {
+    "name": "RELIC: HUNTED",
+    "url": "https://knotz3d-portfolio.vercel.app/work/relic-hunted.html",
+    "categories": [
+      "Games"
+    ],
+    "summary": "My first game jam took me to a jungle in 1991, with a tape nobody remembers filming and a lens that reveals hidden clues.",
+    "role": "Solo developer & director",
+    "status": "Windows jam build · CP10",
+    "notice": "These images show the later Tape One playtest. The Windows download is the original jam build and includes flashing lights and sudden loud sounds."
+  }
+]
