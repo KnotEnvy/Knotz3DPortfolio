@@ -1,407 +1,154 @@
 {
-  "$comment": "Handoff record for the next team or agent picking up this repository. Update the `updated` field and the relevant sections whenever the project changes materially. Read in this order: `status` for where things stand, `openItems` for what is owed (deploy-pages first — it is the one that can put an old resume in front of a client), `knownRisks` for the traps that have already cost someone a session, then `architecture` and `testing` before changing code. Every claim of verification here names how it was verified; if it does not say verified, treat it as unverified rather than assuming.",
-  "schemaVersion": 1,
-  "updated": "2026-09-25",
-  "updatedBy": "Claude (agent-assisted session), directed by Jay W. Snyder",
+  "$comment": "Update this record when a project, the approved public material or a deployment changes. Keep local checks and live verification separate.",
+  "schemaVersion": 2,
+  "updated": "2026-12-25",
   "project": {
-    "name": "SIGNAL",
+    "name": "Jay W. Snyder",
     "repository": "KnotEnvy/Knotz3DPortfolio",
-    "description": "The interactive, gamified portfolio and resume of Jay W. Snyder. A hand-written Three.js rail shooter: six sectors down a neon corridor, each one a chapter of the resume sealed behind an encryption node. Fly the corridor, clear the resistance, break the node, read the dossier it was holding, continue. Ships with an equivalent written brief for accessibility, SEO, phones and visitors in a hurry.",
-    "audience": "Business owners and operators evaluating whether to hire Jay to build AI systems for them. Secondary: recruiters and engineering leads.",
-    "goal": "Convert. The site is the proof that Jay builds ambitious interactive software; the written brief is the escape hatch for anyone who just wants the facts."
+    "version": "4.0.0",
+    "description": "Personal portfolio covering applied AI, business operations and independent games in Daytona Beach, Florida.",
+    "audience": "Business operators, collaborators, engineering teams and players."
   },
   "owner": {
     "name": "Jay W. Snyder",
     "handle": "KnotEnvy",
+    "studioHandle": "Knotz",
     "email": "jwsnyder@gmail.com",
-    "phone": "(386) 301-5775",
     "location": "Daytona Beach, Florida",
     "currentRoles": [
       "Owner, Dazzle Divas Cleaning",
       "Director of Sales, Marketing & Technology, SkyRun Daytona Vacation Rentals",
-      "Founder / AI Engineer, Hacktivate Nation"
-    ]
+      "Founder and game developer, Hacktivate Nation Studios"
+    ],
+    "confirmed": "The September 3, 2026 handoff recorded the Dazzle Divas start in 2018, SkyRun start in August 2026 and the owner-confirmed LinkedIn URL.",
+    "linkedin": "https://www.linkedin.com/in/jay-snyder-3b1a9b1b1/"
   },
-  "status": "v3.1, merged to main on 2026-09-25: a juice-and-music pass. The drone soundtrack is replaced by an adaptive procedural score (src/core/Music.ts) — six tracks, one per sector, each in its own key and tempo, climbing 96 -> 124 BPM, with seven layers mixed live from the game's mood and the floor grid pulsing on the kick. Effects: hit-stop on kills and node breaks, a screen-space shockwave, warp-in arrivals, speed lines under boost, FOV punch, gun recoil, reticle hit markers, a kill chain and score popups. Engines now ease down in a fight, closing the hierarchy-inversion item. The finale's award total was hard-coded '/10' against fifteen awards and now reads the real count. READ openItems: the four stale branches are still there (this session's permission policy refused the delete), and the GitHub Pages mirror must be republished after every merge — it was, and verified, for this one.",
+  "status": {
+    "summary": "Local rebuild with six project pages, original Coast Run arcade console, one-page PDF and a standalone SIGNAL game.",
+    "published": false,
+    "lastRecordedRelease": "The previous handoff recorded v3.1 on Vercel and GitHub Pages on 2026-09-25. This is historical information about the earlier site."
+  },
   "deployment": {
     "intendedHost": "Vercel",
     "productionUrl": "https://knotz3d-portfolio.vercel.app/",
-    "verified": true,
+    "verified": false,
     "config": {
       "file": "vercel.json",
       "framework": "vite",
       "installCommand": "npm ci",
       "buildCommand": "npm run build",
       "outputDirectory": "dist",
-      "nodeVersion": "22.x (pinned via package.json engines)",
-      "note": "vercel.json intentionally makes the build explicit rather than relying on Vercel's framework auto-detection, because this project's Vercel dashboard settings were configured for the previous React/CRA-era app and may not match. Dashboard settings are overridden by vercel.json."
+      "nodeVersion": "22.x"
     },
     "otherHosts": {
       "githubPages": {
         "url": "https://knotenvy.github.io/Knotz3DPortfolio/",
-        "live": true,
-        "stale": false,
-        "servingCommit": "9a85515 (v3.1 merge)",
-        "publishedAt": "2026-09-25",
         "publishCommand": "npm run deploy",
         "branch": "gh-pages",
-        "verified": true,
-        "verificationMethod": "2026-09-25: `npm run deploy` from main; the gh-pages branch tree is byte-identical to dist/ (diff -r), and the live page served the new index bundle about 30 s after publishing.",
-        "role": "Mirror, not canonical. Serves identical bytes; index.html points canonical at the Vercel URL, which is exactly what canonical is for. Republish with `npm run deploy` whenever main changes, or retire it — nothing depends on it.",
-        "note": "Webfonts are self-hosted from public/fonts (see src/styles/fonts.css), so there are no third-party font requests to fail. An earlier version of this record warned about a blocked fonts.googleapis.com request; that was true of the pre-2026-09-03 build and is not true of any current one."
+        "verified": false
       }
     },
-    "verificationMethod": "Verified 2026-09-25 against the v3.1 merge (9a85515): `npm run build`, then SHA-256 of index.html and the four hashed JS/CSS assets fetched from the production origin all match dist/. Hashed assets carry `cache-control: public, max-age=31536000, immutable` and `x-content-type-options: nosniff`, neither of which Vercel adds by default, so vercel.json is in effect. Redo it the same way after any merge.",
-    "browserVerification": "The built bundle is driven in headless Chromium by `npm run smoke` on every change; 47 checks, all passing on the 2026-09-25 v3.1 merge. That runs against a locally served dist/, not against the production origin: the sandbox relay resets Chromium's TLS tunnel to external hosts, so a browser pass against the live URL has to be done from a normal network."
-  },
-  "stack": {
-    "runtime": "Browser, no server",
-    "language": "TypeScript (strict, noUnusedLocals, noUnusedParameters)",
-    "bundler": "Vite 6",
-    "rendering": "Three.js r180, hand-written engine (no React, no react-three-fiber)",
-    "styling": "Plain CSS with custom-property design tokens (no Tailwind)",
-    "runtimeDependencies": [
-      "three"
-    ],
-    "removedInRebuild": [
-      "react",
-      "react-dom",
-      "@react-three/fiber",
-      "@react-three/drei",
-      "framer-motion",
-      "tailwindcss",
-      "@emailjs/browser",
-      "maath",
-      "react-tilt",
-      "react-router-dom",
-      "react-vertical-timeline-component"
-    ],
-    "bundleSize": {
-      "note": "Run `npm run build` for current figures. Three is split into its own chunk via rollupOptions.manualChunks so app changes do not invalidate it, and SMAAPass is a lazy dynamic import because its lookup textures are ~38 kB gzipped and only the top quality tier uses it."
-    },
-    "version": "3.1.0"
+    "releaseNotes": "Vercel follows the configured production branch. The Pages mirror publishes separately. After a release, verify both hosts against the same revision and update the recorded state."
   },
   "commands": {
-    "install": "npm install",
+    "install": "npm ci",
+    "browser": "npx playwright install chromium",
     "dev": "npm run dev",
     "typecheck": "npm run typecheck",
     "build": "npm run build",
     "preview": "npm run preview",
-    "smoke": "npm run smoke",
+    "refreshShareCardsAndPdf": "npm run build && npm run build:media && npm run build",
+    "buildAndTest": "npm test",
+    "testPortfolio": "npm run test:portfolio",
     "smokeServe": "npm run smoke:serve",
-    "deployGithubPages": "npm run deploy",
-    "note": "`npm run build` runs `tsc --noEmit` first, so a type error fails the build. `npm run smoke` drives the built site in headless Chromium; serve dist first with `npm run smoke:serve`. Set SKIP_PASSIVE=1 to skip the slow passive-visitor check, and CHROMIUM_PATH if Playwright cannot find a browser. Playwright and http-server are now real devDependencies — `npm run smoke` used to fail on a fresh clone because neither was declared."
+    "smoke": "npm run smoke",
+    "testCompatibility": "npm run test:compat"
   },
   "architecture": {
-    "entryPoint": "src/main.ts",
-    "loop": "Fixed-step simulation at 60 Hz with an accumulator and a 5-step cap, decoupled from rendering. Frame rate never changes flight feel, weapon cadence or collision. The whole route is 3654 m; at cruise that is about 56 seconds of flying end to end, or 39 with the faster transit a replay gets.",
-    "directories": {
-      "src/core": "Engine (renderer, post chain, adaptive quality tiers), Input, Audio (effects bus, limiter, level meter), Music (the adaptive score), Events bus, Save, Math helpers",
-      "src/shaders": "Fresnel hull material with in-shader fog and procedural panel lines; the composite post pass",
-      "src/fx": "Pooled GPU particles, shockwave/flash impacts, camera-facing ribbon trails, camera-space speed lines",
-      "src/world": "Route (the flight spline), Sector nodes, Landmarks, Corridor gates, Causeway floor, Environment props, Nebula, Starfield, Labels",
-      "src/player": "Rail flight model and the chase camera rig",
-      "src/game": "GameState (XP, ranks, shards, achievements), Combat, Pickups, Mission director",
-      "src/ui": "HUD, Codex dossier, Terminal, Toasts, Boot, TopBar, Brief, MissionCard, Overlay, TouchControls, Complete",
-      "src/data": "ALL CONTENT. Nothing user-visible is hard-coded elsewhere.",
-      "src/styles": "Design tokens plus per-component CSS",
-      "scripts": "smoke.mjs — behavioural regression checks, one per bug that actually shipped"
-    },
-    "notableTechniques": [
-      "The route is an arc-length-parameterised spline. Forward motion is automatic and monotonic; steering only moves the ship inside a tube around the centreline, so a visitor cannot get lost or fly out of the content.",
-      "The mission director runs the same five beats six times — travel, waves, node, dossier, continue — so there is exactly one objective at any moment and the HUD always names it. Every entry into that script (launch, resume, Continue, a route-spine jump, a replay, a progress wipe) goes through one `beginSector` so they cannot drift apart, and every sector ends in a dossier: a node that is already open is handed back rather than flown past.",
-      "Stall assist: if a fight stops progressing the interface escalates, first an instruction, then automatic fire, then an explicit offer to open the dossier anyway. Nobody is locked out of a resume for being bad at a game.",
-      "The player cannot lose. Hits cost hull integrity, which regenerates.",
-      "Fresnel hull shader with FogExp2 implemented in-shader (custom ShaderMaterials do not get three fog for free) and triplanar procedural panel lines.",
-      "Causeway: a ribbon swept along the route spline, ruled with a grid, giving the corridor a floor and a vanishing point.",
-      "Adaptive quality governor steps pixel ratio, bloom, particle budget and prop density down a tier rather than stuttering. SMAA on the top tier is lazily imported.",
-      "Composite post pass driven by gameplay: boost streaks, damage vignette, explosion punch.",
-      "Adaptive procedural score (src/core/Music.ts). The game sets a mood each frame (silent, title, travel, combat, boss, dossier, paused, finale) from what is actually on screen; each mood is a gain per layer (pad, arp, bass, kick, snare, hat, lead) plus a bus cutoff. A 25 ms timer schedules the next 200 ms of sixteenths on the audio clock. Track changes land on the next downbeat, stingers on the next sixteenth. Harmony is chord-relative, so the lead and every in-key effect (shard chimes, kill-chain pitches, the detonation flourish) can never clash with the progression.",
-      "Sidechain pump: every kick automates one dedicated gain node that the pad, arp, bass and lead pass through. Only kicks touch it, so it never fights the mood fades for a parameter.",
-      "Audio-reactive floor: Music.pulse() reads the latest kick that has already sounded on the audio clock (not the scheduler, which runs 200 ms ahead) and the causeway's major rules brighten on it.",
-      "Hit-stop: main.ts scales the simulation, particles, impacts and pickups by a dilation factor that drops on kills (0.12 for 35 ms), shield breaches and node breaks (0.15 for 240 ms) and eases back in real time. The camera is not dilated, so shake and FOV punch land at full speed over a held frame.",
-      "Composite pass extras: an aspect-corrected refraction ring projected from a world position (Engine.shockwave) and a warp pulse on sector arrival (Engine.warp) that stretches the radial streak and tints the edges."
-    ],
-    "debugging": "`window.SIGNAL.debug()` returns distance along the route, offset, speed, barrier, hull, mission phase, objective, hostiles, particle count, quality tier, per-node state, time dilation, kill chain, and the score's mood, track, BPM, bar and live output level in dBFS. `window.SIGNAL.goto(<sectorId>)` jumps to a sector; `window.SIGNAL.restart()` flies the corridor again from ORIGIN keeping progress; `window.SIGNAL.forceDossier()` opens the current dossier without fighting for it. `?tier=0|1|2` pins the quality tier."
+    "stack": "Static multipage HTML, plain CSS, strict TypeScript and Vite 6. Three.js is the only runtime dependency.",
+    "index.html": "Home content, navigation, About, contact information, Person metadata and the Coast Run dialog.",
+    "vite.config.ts": "Assembles pages before HTML transformation. Relative output paths support the subdirectory mirror.",
+    "src/portfolio/catalog.ts": "Ordered project descriptions, categories, statuses, actions and source links.",
+    "src/portfolio/discovery.ts": "Generates projects.json, llms.txt and the discovery manifest from the public catalog. Only the read-only project index is advertised.",
+    "public/404.html": "Uses a custom K-01 cartridge and resolves deep links on both hosts. Revisit the base selection if the Pages subdirectory changes.",
+    "src/portfolio/pages.ts": "Work cards, cartridge links, case layout, project metadata and previous or next navigation.",
+    "work/": "Story fragments. A matching slug in the catalog and a file here create a static page in dist/work/.",
+    "src/portfolio/coast/": "Original driving game, live CRT projection, steering and pixel artwork. Best score uses knotz.coast.best.",
+    "src/portfolio/case.ts": "Local dispatch example, type editor and lazy WebGL viewer. Gallery gestures and zoom live in gallery.ts.",
+    "scripts/art/": "Blender source, optional offline artwork exporter and browser-based share card and PDF generation.",
+    "signal.html": "Standalone arcade entry. src/ui/Boot.ts loads the game on demand. See docs/signal.md for saves and debugging."
   },
   "content": {
-    "singleSourceOfTruth": true,
-    "note": "src/data feeds BOTH the 3D dossiers and the written brief. Editing one updates both; they cannot drift.",
-    "files": {
-      "src/data/profile.ts": "Name, contact, tagline, pitch paragraphs, values, headline stats",
-      "src/data/content.ts": "Ventures, projects, career timeline, education, services, skill groups",
-      "src/data/sectors.ts": "How that content is laid out across the six sectors: position, colour, shard count, blocks, locked bonus block"
-    },
-    "howToAddAProject": "Add an entry to `projects` in src/data/content.ts, then reference its id from a sector's `cards` block in src/data/sectors.ts. The written brief picks it up automatically. Encounter pacing lives separately in src/data/missions.ts.",
-    "sectors": [
-      {
-        "id": "origin",
-        "name": "ORIGIN",
-        "covers": "Positioning, pitch, headline stats",
-        "shards": 5
-      },
-      {
-        "id": "ventures",
-        "name": "VENTURES",
-        "covers": "Dazzle Divas Cleaning, SkyRun Daytona, Hacktivate Nation",
-        "shards": 6
-      },
-      {
-        "id": "forge",
-        "name": "THE FORGE",
-        "covers": "AI engineering projects and skills",
-        "shards": 7
-      },
-      {
-        "id": "arcade",
-        "name": "ARCADE",
-        "covers": "Game development projects and skills",
-        "shards": 6
-      },
-      {
-        "id": "track",
-        "name": "TRACK RECORD",
-        "covers": "Career timeline, education, business skills",
-        "shards": 6
-      },
-      {
-        "id": "uplink",
-        "name": "UPLINK",
-        "covers": "Services and contact CTAs",
-        "shards": 5
-      }
-    ],
-    "totalShards": 35,
-    "featuredProjects": [
-      "hacktivate-nations-arcade",
-      "KnotzHardDrivin",
-      "KnotzGalaga2 (VOID ASCENDANT: GALAXIA)",
-      "KnotzEclipseVector",
-      "mathquest-florida",
-      "KnotzCrapzNCardz",
-      "KnotzFlix",
-      "Knotz-Raven-Mayhem",
-      "dazzle-divas-cleaning",
-      "KnotzGPT-Plus"
-    ],
-    "verifiedByOwner": {
-      "date": "2026-09-03",
-      "confirmed": [
-        "LinkedIn URL https://www.linkedin.com/in/jay-snyder-3b1a9b1b1/ is correct.",
-        "Dazzle Divas Cleaning start year 2018 is correct.",
-        "SkyRun Daytona start date is August 2026."
-      ]
-    }
+    "direction": "Balance games, AI and business. Lead with the work and let visitors choose when to play.",
+    "civic-shadows": "Owner approved in-game images and an in-development feature. Keep release details private.",
+    "dazzle-divas": "Field app captures use sample records and public photos. The scheduling simulation runs locally. The in-app assistant and public read-only tools have different permissions.",
+    "skyrun-daytona": "The seven-question study and the two City Lifestyle articles are separate deliverables. Verify survey availability before changing its status.",
+    "knotzaxxon": "Public browser playtest with a local model viewer, poster fallback and silent camera comparison.",
+    "art-lab": "Source available. The local type sample uses existing editorial imagery and does not contact a generation provider.",
+    "relic-hunted": "Windows CP10 is the public jam build. Tape One screenshots show later work. Keep the warning near the download link.",
+    "provenance": "See scripts/art/README.md for source and capture notes. The previous project history remains available in Git."
   },
   "accessibility": {
-    "briefMode": "Every word in the 3D world also exists as a semantic, keyboard-navigable HTML document. Toggle with the toolbar button, the `B` key, the terminal `brief` command, or the skip link.",
-    "automaticFallbacks": [
-      "prefers-reduced-motion: reduce -> brief mode on first visit",
-      "No WebGL support -> brief mode, with an explanatory note",
-      "Any exception during engine start -> brief mode"
-    ],
-    "skipLink": "First tab stop on the page, jumps to the brief and switches modes.",
-    "liveRegion": "Achievement toasts are mirrored into a polite aria-live region.",
-    "note": "The brief lives in normal document flow as a direct child of <body>, NOT inside the fixed #ui overlay. Moving it back inside #ui breaks document scrolling and in-page anchors."
+    "static": "The homepage, case content and external links are available with scripting disabled. Interactive controls appear when ready.",
+    "motion": "Reduced motion keeps the console still, starts the 3D model paused and opens the SIGNAL field notes first.",
+    "touch": "Swipe scene groups and their enlarged views. Use Explore 3D or Done to release normal scrolling on narrow and touch screens."
   },
   "seo": {
-    "canonicalUrl": "https://knotz3d-portfolio.vercel.app/",
-    "canonicalUrlNeedsUpdate": false,
-    "canonicalUrlNote": "canonical, og:url, og:image and twitter:image all point at the Vercel production URL, and the JSON-LD Person `url` matches. GitHub Pages serves the same bytes as a mirror. If the site moves to a custom domain, update all five plus this field.",
-    "structuredData": "JSON-LD Person schema in index.html, with sameAs covering GitHub, LinkedIn and Dazzle Divas.",
-    "ogImage": "public/og.jpg (1200x630, 85 kB)"
+    "sitemap": "public/sitemap.xml",
+    "indexable": "Homepage and six case studies on the Vercel canonical origin.",
+    "excluded": "signal.html and 404.html carry noindex.",
+    "shareCards": "public/og.jpg and public/images/social/*.jpg, all 1200 × 630.",
+    "profile": "public/jay-snyder.pdf uses public links. Refresh after catalog or contact changes."
   },
-  "designDecisions": [
-    {
-      "decision": "Dual mode: playable world plus written brief",
-      "why": "A client evaluating Jay at 11pm may not want to fly a spaceship. The brief protects the conversion goal and covers accessibility, SEO and low-power devices."
-    },
-    {
-      "decision": "Raw Three.js instead of react-three-fiber",
-      "why": "Matches where Jay's recent work actually is (KnotzHardDrivin and KnotzGalaga2 are both raw three + Vite + TypeScript) and shows engine-level capability that React would hide."
-    },
-    {
-      "decision": "Direct, slightly confrontational copy ('Most people selling you AI have never had to make payroll. I have.')",
-      "why": "Owning two operating businesses while writing the software is Jay's real differentiator. Easy to soften in src/data/profile.ts if it ever needs to."
-    },
-    {
-      "decision": "A dossier stays open until dismissed, not until the ship drifts out of the sector",
-      "why": "Auto-closing snatched content away mid-sentence. The ship also drops to 42% cruise speed while a dossier is open."
+  "testing": {
+    "portfolio": "scripts/portfolio-smoke.mjs uses Chromium and axe on the build beneath /Knotz3DPortfolio/. It checks both breakpoints, the project cycle, media, downloads, gameplay and fallbacks.",
+    "game": "scripts/smoke.mjs serves the built site on a temporary loopback port unless SMOKE_URL is set. Set SIGNAL_DPR=0.25 for software graphics. Leave SKIP_PASSIVE unset for a full pass.",
+    "environment": "Browser checks in this workspace use headless software rendering. Physical device performance and the published deployment need separate verification.",
+    "compatibility": "The optional Firefox and WebKit pass exercises the seven public pages at 1280px and 390px. It needs Playwright browsers and H.264 decoding.",
+    "latestLocalRun": {
+      "date": "2026-12-25",
+      "revision": "4.0.0",
+      "environment": "Node 22.24.0. Headless desktop browsers with phone and tablet viewport emulation. SIGNAL used software rendering at SIGNAL_DPR=0.25.",
+      "passed": {
+        "chromium": 220,
+        "firefoxAndWebKit": 162,
+        "signal": 64,
+        "validHtmlDocuments": 9
+      },
+      "cleanBuild": "103 files reproduced byte for byte from a separate clean install. The static ZIP matched the same build.",
+      "lighthouse": {
+        "version": "13.9.1",
+        "scope": "Homepage on Vite preview. Median of three consecutive runs per form factor.",
+        "mobile": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "desktop": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        }
+      },
+      "links": "All 372 local asset and navigation references resolved. 21 external links returned HTTP 200. LinkedIn refused automated verification with HTTP 999.",
+      "published": false
     }
-  ],
-  "bugsFixedDuringRebuild": [
-    "The #ui overlay won on CSS specificity and swallowed all pointer events, which silently killed drag-to-fly on touch devices.",
-    "The written brief lived inside a fixed full-viewport overlay, so the page could not scroll and in-page anchors went nowhere.",
-    "Dossiers closed themselves a few seconds after arrival as the ship drifted out of the sector radius.",
-    "The ORIGIN torus knot rendered as an invisible dark silhouette: a smooth knot has no hard edges, so EdgesGeometry produced nothing to draw.",
-    "Arriving at a sector whose node was already open advanced the run on the spot, so a returning visitor — or anyone replaying — flew the whole corridor end to end and was shown none of the resume.",
-    "The completion card matched none of its own stylesheet: `.finale__*` in the markup against `.done__*` in the CSS. No width cap, no padding, no background, no scroll, and every call to action off screen.",
-    "The finale showed awards as 'N/10' from a hard-coded denominator while fifteen awards existed, so a thorough visitor's reward screen read '14/10'.",
-    "The boot screen's 'Compiling shaders' stage compiled almost nothing that matters in a fight: three's renderer.compile() walks visible objects only, and every pooled hostile, the node cores and the speed lines start hidden. The first wave compiled its materials on the spot, a hitch at the exact moment the first fight starts. warmUp now reveals hidden objects for the compile and restores them."
+  },
+  "knownRisks": [
+    "The two hosts can drift after a release. Both serve the same relative-path build.",
+    "Keep signal.save.v2, sector IDs and shard counts stable for past players.",
+    "Review narrow layouts, public asset permissions, the printed page and share images when changing content. The handwritten font has a restricted character subset.",
+    "CSS order may differ between development and the production bundle. Check the built pages before publishing.",
+    "Live project and profile URLs can change. LinkedIn restricts automated verification."
   ],
   "openItems": [
     {
-      "id": "deploy-pages",
-      "priority": "high",
-      "item": "Republished and verified on 2026-09-25 for the v3.1 merge. It remains open as a standing rule, not a backlog item: GitHub Pages does not publish itself, so every merge to main needs `npm run deploy` or the mirror at knotenvy.github.io/Knotz3DPortfolio goes stale on an indexed URL. Retiring the mirror is the other clean option; leaving it stale is the bad one."
-    },
-    {
-      "id": "delete-stale-branches",
-      "priority": "low",
-      "item": "Still open as of 2026-09-25. Remote branches with zero commits not in main (verified with `git rev-list --count origin/main..<branch>` = 0 for each): claude/3d-portfolio-polish-8dxhjx, claude/gamified-3d-portfolio-r7vfyi, claude/portfolio-flight-sector-stops-jklu0u, update-node-version — plus this session's claude/laughing-wozniak-me03gw once its merge is in. Deleting them is lossless. Agent sessions have been refused twice now (HTTP 403 from the git proxy on an earlier session; the session permission policy on this one). Delete them from the GitHub branches page. Keep gh-pages: it is the Pages deploy target."
-    },
-    {
-      "id": "graphics-polish",
-      "priority": "medium",
-      "item": "Partly addressed 2026-09-25. Boost now has discrete camera-space speed lines (src/fx/SpeedLines.ts) on top of the radial streak, which is what the 'fine speckle' note was asking for; confirm on real hardware that they read as speed rather than rain. The floor grid now pulses with the score, which restores some motion and chroma to fight frames, but the combat desaturation itself is unchanged. Per-sector prop silhouettes still share a material treatment and read as similar at distance."
-    },
-    {
-      "id": "art-direction",
-      "priority": "medium",
-      "item": "Reviewers rate the look as a well-executed take on a familiar neon idiom rather than something visually novel. Round-3 remediation closed the concrete defects — the nebula renders, the sky has parallax, threat markers read over bloom, panel lines carry at distance — so what is left here is art direction rather than bugs: a distinctive material or lighting idea, or a less trodden palette."
-    },
-    {
-      "id": "unit-tests",
-      "priority": "low",
-      "item": "GameState (XP, ranks, achievement conditions) has no unit coverage. A mis-awarded achievement shipped and was caught by review rather than by a test."
-    },
-    {
-      "id": "sector-escalation",
-      "priority": "low",
-      "item": "Reviewers noted the six sectors run the same script six times — fly, fight, break the node, read the dossier — which is deliberate and good for conversion, but nothing escalates mechanically across sectors 2-6 the way the visuals imply it might."
-    },
-    {
-      "id": "unstyled-class-audit",
-      "priority": "low",
-      "item": "The finale bug was a class-name rename that stopped halfway between the stylesheet and the markup, and nothing in the toolchain can see that: TypeScript does not check class strings and CSS does not know what the DOM emits. A build-time diff of the class names the TS emits against the ones the CSS defines would have caught it in a second. Worth adding if another component is ever renamed."
-    },
-    {
-      "id": "music-listen",
-      "priority": "medium",
-      "item": "The score was built and verified by measurement — mood transitions, a live output level on the final mix, a clean console — not by ear on real speakers. Listen through all six sectors once on headphones and on a laptop speaker. The levels most likely to want a nudge: MOODS in src/core/Music.ts (per-layer gains), the Music output gain (0.55), and the pad voice peak (0.034). Nothing else needs touching to rebalance the mix."
-    },
-    {
-      "id": "music-control-ui",
-      "priority": "low",
-      "item": "Music can be turned off independently of effects only from the terminal (`music off`); `M` and the toolbar button still mute everything. A visible music toggle in the pause panel would be friendlier for visitors who like the effects but not the score."
+      "id": "release",
+      "item": "The rebuild has not been published. When a release is requested, verify the home page, nested projects, the downloadable profile, missing-page links, project feed and arcade return path on each host."
     }
-  ],
-  "knownRisks": [
-    "Both hosts must be republished together or they drift. Vercel redeploys automatically on push to main; GitHub Pages does not, and needs `npm run deploy`. If Pages is left stale it serves an old resume from an indexed URL.",
-    "Progress is stored in localStorage under the key `signal.save.v2`. Fields added since are filled in from defaults on load, so old saves still work; bumping the shape means bumping the version and the `v` check in src/core/Save.ts.",
-    "Custom ShaderMaterials do not receive three’s fog, lights or tone mapping automatically. Anything new that should sit in the same atmosphere has to implement fog itself, as src/shaders/hull.ts does.",
-    "Several bugs in this rebuild were of one shape: a factor in an alpha or intensity product silently going to zero, leaving an element rendering as nothing while looking correct in code. When something is invisible, check for a zeroed term before doubting the geometry.",
-    "#ui is a stack of fixed full-viewport layers over the canvas, and any one of them that takes pointer events becomes an invisible shield over everything beneath. base.css therefore lists which layers take pointers and defaults the rest to none. A new layer left off that list is visibly broken; a new layer wrongly added to it breaks everything under it silently. Three smoke checks assert the outcome.",
-    "Chromium interpolates a CSS transition or keyframe between a bare hex and a color-mix() through oklab(), and out-of-gamut midpoints can clip to a completely wrong hue — a violet objective card rendered a pure green ring for a whole animation. Both ends of any animated colour must be written with the same colour function.",
-    "Adding a uniform to a ShaderMaterial's uniforms object does not declare it in the GLSL. Miss the declaration and the shader fails to compile, the material draws nothing, and the game plays and reports identically — it looks like a tuning problem, not a broken shader. Check the console before tuning any effect that looks weak.",
-    "Emissive intensity is a deliberate hierarchy, not per-object taste: threats brightest (Enemy rim 2.4), then the ship (1.7), then the objective landmark (1.5), then scenery (0.62). Raising any one of them in isolation flattens the frame and the eye loses its focal point — reviewers reported exactly that when they were all near 1.0.",
-    "A dist/ mtime older than a commit does NOT mean the build is stale — the build runs before the commit. A reviewer inferred a stale-build process fault from exactly that and it was wrong. Verify what a bundle contains by grepping it or by measuring behaviour in the running app, never by comparing timestamps.",
-    "A CSS class rename is invisible to every check in this project. TypeScript does not type class strings, the CSS does not know what the DOM emits, and a behavioural test still passes because the elements are all present and clickable in the accessibility tree — the finale shipped unstyled for exactly this reason, on the one panel a visitor only reaches by finishing. When renaming a block, grep the other side.",
-    "`sector:decrypted` now carries `broken`. It is false when the ship simply flew back to a node that was already open, and anything that pays out — XP, the node count, the 'Unshaken' award, the detonation — must stay behind that flag or a visitor farms the same chapter by re-reading it.",
-    "Never time this product in a headless software renderer. Chromium on swiftshader runs the loop at a few frames a second and the fixed-step cap then advances sim time at a fraction of real time, which made a 56-second corridor look like four and a half minutes in a review of this very session. Time the forward model directly (it is self-contained arithmetic in Ship.step) or measure on real hardware.",
-    "The score's scheduler runs on a setInterval that browsers throttle to 1 Hz in a background tab, which would starve the 200 ms lookahead and play the music as a stutter. AudioEngine.setHidden suspends the context when the tab hides and resyncs the clock on return; keep that wired to visibilitychange.",
-    "Music.setMood is called every frame and is idempotent by design. Call it AFTER the simulation step: calling it before lagged a spawned wave by one frame, which the smoke suite caught.",
-    "Hit-stop dilates the simulation and effects but deliberately not the camera, the HUD, or the dossier timers. Anything new that should freeze on impact has to be fed simDt in main.ts, not dt.",
-    "A procedural audio bug is silent in every sense: a zeroed gain plays nothing and throws nothing. The level meter (AudioEngine.level, surfaced in SIGNAL.debug().music.level) is how you tell a quiet mix from a dead one; the smoke suite asserts it during a fight.",
-    "renderer.compile() uses traverseVisible. Anything added hidden (a pool, a lazily shown effect) is not pre-compiled unless it is inside the scene when warmUp runs — main.ts reveals hidden objects for that one call, so adding a new pooled effect to the scene before warmUp is enough."
-  ],
-  "conventions": {
-    "branching": "Feature work on `claude/<topic>` branches, merged to `main` with --no-ff.",
-    "commits": "Imperative subject under ~72 chars, body explaining why. Co-Authored-By trailer for agent-assisted work.",
-    "codeStyle": "Match the surrounding file. Comments explain why, not what. Strict TypeScript; the build fails on unused locals and parameters."
-  },
-  "resolvedItems": [
-    {
-      "id": "tests",
-      "resolved": "2026-09-04",
-      "note": "scripts/smoke.mjs now drives the built site in headless Chromium. Was open item \"tests\"."
-    },
-    {
-      "id": "gh-pages",
-      "resolved": "2026-09-03",
-      "note": "GitHub Pages was serving the pre-rebuild portfolio. Republished with `npm run deploy` and verified: live bytes hash-match the local build and execute correctly in a browser."
-    },
-    {
-      "id": "vercel-url",
-      "resolved": "2026-09-03",
-      "note": "Production URL is https://knotz3d-portfolio.vercel.app/. Confirmed serving the merged commit, byte-identical to the local build, with vercel.json's headers applied."
-    },
-    {
-      "id": "canonical-urls",
-      "resolved": "2026-09-03",
-      "note": "canonical / og:url / og:image / twitter:image and the JSON-LD url all point at the Vercel production URL."
-    },
-    {
-      "id": "linkedin",
-      "resolved": "2026-09-03",
-      "note": "URL confirmed by the owner. It was defined in profile.ts but never rendered; now surfaced in the written brief contact row, the terminal `contact` command, the UPLINK sector CTAs and the JSON-LD sameAs."
-    },
-    {
-      "id": "dates",
-      "resolved": "2026-09-03",
-      "note": "Dazzle Divas 2018 confirmed. SkyRun set to 'Aug 2026 — Present' in both the ventures card and the career timeline."
-    },
-    {
-      "id": "sector-stops",
-      "resolved": "2026-09-05",
-      "note": "Every sector now stops the ship and hands its dossier back, decrypted or not. A visitor who has cleared everything relaunches at ORIGIN rather than being dropped at UPLINK with nothing left to do."
-    },
-    {
-      "id": "restart-flight",
-      "resolved": "2026-09-05",
-      "note": "\"Fly it again\" on the finale, \"Restart the flight\" in the pause panel, `restart` in the terminal and `window.SIGNAL.restart()` in the console. All keep every shard, rank and award; \"Reset progress\" remains the separate two-step wipe. Reaching the end of the corridor after \"Keep flying\" now puts the finale back up instead of parking the ship in the dark."
-    },
-    {
-      "id": "finale-unstyled",
-      "resolved": "2026-09-05",
-      "note": "complete.css element selectors renamed `.done__*` -> `.finale__*` to match the markup, plus a short-viewport rule. Verified at 1440x900, 1280x720 and 390x844: card styled, all four CTAs on screen. Two smoke checks now assert both."
-    },
-    {
-      "id": "replay-pacing",
-      "resolved": "2026-09-05",
-      "note": "The approach to an already-decrypted sector is now a transit rather than an encounter: no waves spawn and the ship cruises at TRANSIT_SPEED (110 m/s) instead of CRUISE_SPEED (68). Deliberately short of BOOST_SPEED (132), so boost still means something on the legs where it is most tempting to hold it. Measured against the real forward model, not the sandbox: a full six-sector replay is 38.8s of flying, down from 55.6s. The waves mattered more than the speed — they were putting 'Clear the scout drones — 7 hostiles remaining' on the objective line of a sector whose dossier opens on arrival regardless."
-    },
-    {
-      "id": "hierarchy-inversion",
-      "resolved": "2026-09-25",
-      "note": "The ship's engine bells, plume and intake now ease down with the same eased combat signal that dims the scenery (Ship.combat, fed from World.combat), rather than another static number. Full presence on the open road, stepped back behind hostiles when there are any."
-    },
-    {
-      "id": "sector-escalation-audio",
-      "resolved": "2026-09-25",
-      "note": "Partial answer to the sector-escalation item: the score escalates across sectors (tempo 96 -> 124, busier hats in sectors 4-6, a lead line in every boss). The mechanics still run the same script six times."
-    }
-  ],
-  "testing": {
-    "suite": "scripts/smoke.mjs",
-    "philosophy": "Not coverage. Every check is a bug that actually shipped and that a type-checker, a linter and a screenshot all failed to notice. Add to it the same way: when something breaks in a browser, write the check that would have caught it. Two further rules earned the hard way: a check that can pass without observing the state it describes is worse than no check, because it reports green — assert that the test did its work, not just that nothing went wrong. And behavioural checks cannot see a material that failed to build, so the console is part of the suite.",
-    "covers": [
-      "A passive visitor who never touches the controls still reaches a dossier",
-      "Alt-tab does not permanently freeze the run",
-      "The route progress spine keeps all six pips as sectors are cleared",
-      "Focus cannot escape the pause dialog, tabbing both directions",
-      "The ventures award is not granted merely for setting off toward the sector",
-      "Breaking a node hands keyboard focus to the dossier Continue button",
-      "The title card fits a 320px viewport",
-      "The written brief keeps its section nav and contact jump on a phone",
-      "The touch hint does not overlap the shard counter",
-      "A real mouse click on a route pip actually jumps sector — the outcome, not the CSS rule",
-      "The canvas is reachable through the HUD and through the mobile touch band, so drag-to-fly survives",
-      "The boost button still takes taps",
-      "The browser console is clean through a real fight and a dossier — a shader that fails to compile draws nothing and passes every behavioural check, which is how a broken threat-marker shader shipped",
-      "The flight readout never shows BOOST lit while the ship is slower than cruise, asserted across a whole approach rather than at one sampled instant",
-      "A visitor who has cleared every sector relaunches at ORIGIN, not at the last sector",
-      "Arriving at an already-open node stops the ship and hands the dossier back, instead of flying past it",
-      "Re-reading an open dossier awards no XP and no node credit",
-      "The last dossier's Continue reaches the finale",
-      "The finale card picks up its own stylesheet and every one of its calls to action is on screen",
-      "\"Fly it again\" restarts the run at ORIGIN with every shard still earned",
-      "The score moves from travel into a fight and strips back for a dossier",
-      "The final audio mix is actually audible during a fight, read off an analyser rather than from the conductor's own state",
-      "`music off` stops the score and persists to the save",
-      "A kill flashes the hit marker, throws a score popup and briefly stops time — with the check asserting that a kill actually happened",
-      "The finale's award total matches the real number of awards"
-    ],
-    "note": "The passive-visitor check is timing-marginal on a software renderer. In a swiftshader sandbox it took 268s of its 300s budget on the pre-change build and 172s after, and it does fail there on a slow run — it is measuring how long an autofiring ship takes to kill a node at 2-5 fps, not the product. On real hardware it finishes in seconds. If it fails, re-run before believing it, and compare against the previous build rather than weakening the check. The audibility check reads the peak level over one second sampled in-page every 40 ms, not a single snapshot. In the swiftshader sandbox, single 43 ms snapshots taken through Playwright round-trips occasionally read near-silent (-77 to -98 dBFS) once per run, around the first wave, while a continuous 40 ms trace of the same fight never dropped below -56 dBFS and a fight with the mood frozen never did either. The cause was not pinned down; it did not reproduce with continuous sampling at either tier. If a listener ever reports the score dropping out at the first wave on real hardware, start there."
-  }
+  ]
 }

@@ -162,7 +162,7 @@ export class Hud {
     this.skipBtn = el('button', {
       class: 'btn btn--sm assist__skip',
       type: 'button',
-      text: 'Open the dossier anyway',
+      text: 'Skip to field note',
     }) as HTMLButtonElement;
     this.assist.append(this.skipBtn);
 

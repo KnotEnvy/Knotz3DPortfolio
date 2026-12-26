@@ -335,8 +335,7 @@ export class Ship {
   step(input: InputState, dt: number, elapsed: number, route: Route): void {
     this.mercy = Math.max(0, this.mercy - dt);
     this.damageFlash = Math.max(0, this.damageFlash - dt * 1.5);
-    // Hull knits itself back together slowly. This is a portfolio: the failure
-    // state has to be embarrassment, never a wall between a client and the CV.
+    // Regenerate hull integrity after the post-hit grace period.
     if (this.mercy <= 0) this.integrity = Math.min(1, this.integrity + dt * 0.055);
 
     this.boostAmount = damp(this.boostAmount, this.hold ? 0 : input.boost, 4, dt);

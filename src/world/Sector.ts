@@ -95,7 +95,7 @@ const SHIELD_FRAG = /* glsl */ `
 `;
 
 /**
- * One chapter of the résumé as a place, and as a fight.
+ * One field note as a place, and as a fight.
  *
  * The landmark is not scenery any more — it is the encryption node holding the
  * dossier. You are stopped short of it, you break its shield, you break its
@@ -342,7 +342,7 @@ export class Sector {
 
     // The payoff. Three rings on different axes, a huge particle bloom and a
     // white core flash — this is the biggest single effect in the game, because
-    // it is the moment a chapter of the résumé unlocks.
+    // it is the moment a field note unlocks.
     this.impacts.explosion(p, 12, this.def.color, 0xffffff);
     this.impacts.ring(p, this.radius * 5.5, 0xffffff, 1.1);
     this.impacts.ring(p, this.radius * 4.2, this.def.color, 0.9);

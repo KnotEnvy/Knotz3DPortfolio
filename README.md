@@ -1,266 +1,83 @@
-# SIGNAL — Jay W. Snyder
+# Jay W. Snyder
 
-An interactive, playable portfolio, built as a rail shooter. The résumé is a
-route: six sectors down a neon corridor, each one a chapter, each one sealed
-behind an encryption node. Fly the corridor, clear what gets in the way, break
-the node — it bursts into data shards, and the chapter it was holding opens as a
-dossier you read on the spot. Read it by playing it, or press **Read the brief**
-and get the whole thing as a plain, fast, accessible document.
+I run [Dazzle Divas Cleaning](https://www.dazzledivascleaning.com/), lead sales, marketing and technology at [SkyRun Daytona Vacation Rentals](https://skyrun.com/daytona/), and make games as Knotz at [Hacktivate Nation Studios](https://hacktivatenation.itch.io/).
 
-**Jay W. Snyder** — AI Engineer · Business Builder · Game Developer
-Owner, [Dazzle Divas Cleaning](https://www.dazzledivascleaning.com/) · Director of
-Sales, Marketing & Technology, [SkyRun Daytona Vacation Rentals](https://skyrun.com/daytona/) ·
-Founder, Hacktivate Nation Studios.
+[One-page profile (PDF)](public/jay-snyder.pdf) · [Studio devlogs](https://hacktivatenation.itch.io/) · [YouTube](https://www.youtube.com/@hacktivatenation) · [Email](mailto:jwsnyder@gmail.com)
 
----
+![Jay W. Snyder and the K-01 desk arcade showing Coast Run at sunset](public/og.jpg)
 
-## The loop
+## Selected work
 
-Six times, the same five beats:
-
-1. **Fly the corridor.** Forward motion is automatic along a spline; steering
-   moves the ship inside a tube around the centreline, so nobody gets lost.
-2. **Clear the resistance.** Four hostile archetypes, told apart by silhouette.
-3. **Break the node.** A two-phase boss: collapse the shield, then kill the core.
-4. **Read the dossier.** Flight holds. Nothing auto-closes; you leave when done.
-5. **Continue.**
-
-There is exactly one objective at any moment and the HUD always names it. You
-cannot lose — hits cost hull integrity, which regenerates — and if a run stalls
-the game escalates its help, eventually firing for you and then offering the
-chapter outright. Nobody is locked out of a résumé for being bad at a game they
-did not ask to play.
-
-## Why it is built this way
-
-The site is the argument. A visitor who wants to know whether I can build
-something ambitious in the browser should not have to take my word for it — they
-should be standing inside the answer. So there is no framework, no scene
-exporter and no template underneath: it is a hand-written Three.js engine with a
-fixed-step simulation, custom GLSL, an adaptive procedural score and an adaptive
-quality governor, plus a DOM layer for everything that ought to be real text.
-
-And because attracting clients matters more than showing off, every word in the
-world also exists as an ordinary web page. Reduced-motion visitors and browsers
-without WebGL land there automatically.
-
-## Running it
-
-```bash
-npm install
-npm run dev        # http://localhost:5173
-```
-
-```bash
-npm run typecheck  # tsc --noEmit, strict
-npm run build      # typecheck + production bundle into dist/
-npm run preview    # serve the built bundle
-npm run smoke      # behavioural regression checks against a served build
-npm run deploy     # build and publish dist/ to the gh-pages branch
-```
-
-### The smoke suite
-
-`scripts/smoke.mjs` drives the built site in headless Chromium. It is not
-coverage — every check in it is a bug that actually shipped and that a
-type-checker, a linter and a screenshot all failed to notice: a passive visitor
-being permanently stranded at the first node, alt-tab freezing the run forever,
-a CSS collision that deleted a pip from the progress spine each time the player
-succeeded, the title card overflowing a narrow viewport, focus escaping a modal
-that claimed `aria-modal`, the touch hint rendering on top of the shard counter,
-a returning visitor being flown past every sector without being shown one word
-of the resume, and the completion card rendering entirely unstyled with all four
-of its calls to action below the fold. It also reads the level off the final
-audio mix, because a procedural score with one zeroed gain plays perfect
-silence and reports every mood change correctly.
-
-```bash
-npm run build
-npm run smoke:serve &   # serves dist/ on :4173
-npm run smoke           # SKIP_PASSIVE=1 skips the slow passive-visitor check
-```
-
-Node 20.19+ is required. The build has no runtime dependency beyond `three`.
-
-## Controls
-
-| Input | Action |
+| Project | What to try |
 | --- | --- |
-| `W` `A` `S` `D` / arrows | Fly |
-| Mouse drag / touch drag | Fly (steer toward the pointer) |
-| Click / `Space` / `J` | Fire |
-| `Shift` | Boost |
-| `C` / `Ctrl` | Brake |
-| `H` or `?` | Pause panel — controls, sector index, record |
-| `` ` `` or `~` | Toggle the terminal |
-| `B` | Toggle the written brief |
-| `M` | Mute everything (`music off` in the terminal mutes just the score) |
-| `Esc` | Close the dossier, terminal or completion card |
+| [Civic Shadows](work/civic-shadows.html) | Compare in-game views of Foundry Bay by day, at night and in snow. The city builder is in development. |
+| [Dazzle Divas Cleaning Hub](work/dazzle-divas.html) | Change a checkout time and decide whether to move a two-hour cleaning job. See how the field app handles dispatch and photo reports. |
+| [SkyRun Daytona](work/skyrun-daytona.html) | Visit the rental owner study and read two pieces for City Lifestyle. |
+| [KNOTZAXXON](work/knotzaxxon.html) | Orbit the actual fighter, inspect its geometry and watch one flight from three angles. |
+| [Nano Banana Art Lab](work/art-lab.html) | Edit a type layer, move it and change the underlying image brightness. |
+| [RELIC: HUNTED](work/relic-hunted.html) | Follow the jam prototype into Tape One. The linked Windows build is the original jam submission. |
 
-On a phone, drag anywhere to fly and the guns fire on their own.
+The K-01 in the introduction plays **Coast Run**, a 30-second drive with keyboard and touch controls. The arcade also has [SIGNAL](signal.html), [Pacific Run](https://knotenvy.github.io/KnotzHardDrivin/) and [2026: Storm Atlas](https://knotenvy.github.io/Knotz2026/).
 
-The terminal is a real command parser — `help`, `whoami`, `sectors`,
-`warp <sector>`, `dossier <sector>`, `projects`, `stack`, `contact`, `hire`,
-`status`, `music [on|off]`, `brief`, `restart`, `reset`, `clear`. Unknown commands get a
-Levenshtein-based suggestion.
+## Run locally
 
-## Architecture
+Use Node.js 22 and npm. The site needs no environment variables, API keys or database.
 
-```
-src/
-├── main.ts              App shell: fixed-step loop, mode switching, wiring
-├── core/
-│   ├── Engine.ts        Renderer, camera, post chain, adaptive quality tiers
-│   ├── Input.ts         Keyboard, pointer and touch into one input state
-│   ├── Audio.ts         Effects bus, limiter, level meter — no audio files ship
-│   ├── Music.ts         The adaptive score: sequencer, six tracks, mood mixer
-│   ├── Events.ts        Typed pub/sub bus
-│   ├── Save.ts          Defensive localStorage progress
-│   └── Math.ts          clamp / lerp / damp / smoothstep / seeded PRNG
-├── shaders/
-│   ├── hull.ts          Fresnel hull material: in-shader fog, panel lines
-│   └── composite.ts     Grain, vignette, aberration, boost streaks, shockwave, warp
-├── fx/                  Pooled GPU particles, impact flashes, ribbon trails, speed lines
-├── world/
-│   ├── Route.ts         The flight spline, arc-length parameterised
-│   ├── World.ts         Scene graph, proximity activation, per-frame fog
-│   ├── Sector.ts        One chapter: node, shield, landmark, label, shards
-│   ├── Landmark.ts      Six hand-built silhouettes, one per sector
-│   ├── Corridor.ts      Gates and debris strung along the route
-│   ├── Causeway.ts      Ribbon floor swept along the spline
-│   ├── Environment.ts   Per-sector props; dims while hostiles are up
-│   ├── Nebula.ts        Volumetric backdrop
-│   ├── Starfield.ts     Deterministic GPU point cloud
-│   ├── Enemy.ts         Hostile archetypes and their threat markers
-│   └── Label.ts         Canvas-texture sprites
-├── player/              Rail flight model and spring chase camera
-├── game/
-│   ├── Mission.ts       The director: one objective at a time, six times
-│   ├── Combat.ts        Weapons, hostiles, collision, stand-down
-│   ├── Pickups.ts       Shard magnetism and collection
-│   └── GameState.ts     XP, ranks, shards, achievements
-├── ui/                  HUD, dossier, terminal, toasts, brief, completion
-├── data/                All content — profile, ventures, projects, sectors
-└── styles/              Design tokens and component CSS
+~~~sh
+npm ci
+npm run dev
+~~~
 
-scripts/smoke.mjs        Behavioural regression checks in headless Chromium
-```
+Vite prints the local URL. Open the site through Vite, since it assembles the project pages from HTML fragments at development and build time.
 
-### Things worth pointing at
+## Verify a production build
 
-- **Fixed-step simulation.** Physics runs at a locked 60 Hz with an accumulator
-  and a step cap; rendering is decoupled. Frame rate never changes flight feel.
-- **Adaptive quality.** Frame time is sampled continuously. Sustained drops step
-  the renderer down a tier — pixel ratio, bloom, grain, star count — instead of
-  letting the experience stutter.
-- **An adaptive score, synthesised live.** Six tracks, one per sector, each in
-  its own key and tempo and climbing from 96 BPM to 124 — the sectors run the
-  same script by design, so the music is what says the stakes went up. The game
-  never plays notes; it sets a mood (title, travel, combat, boss, dossier,
-  paused, finale) and a lookahead scheduler on the audio clock fades seven
-  layers — pad, arp, rolling bass, kick, snare, hats, lead — in and out on the
-  beat. A sidechain pump, a generated-impulse reverb and a tempo-synced delay
-  do the rest. Stingers land on the next sixteenth in the current key; shard
-  chimes climb the chord that is playing. Zero bytes of audio download.
-- **The world moves with the music.** The floor grid pulses on every kick the
-  visitor actually hears — read off the audio clock, not the scheduler, which
-  runs 200 ms ahead.
-- **Juice with restraint.** Kills freeze time for a few hundredths of a second;
-  a node detonation slows it for a quarter-second while a refraction ring tears
-  across the screen. The camera is deliberately *not* dilated, so its shake
-  and FOV punch land at full speed over a held frame. Hit markers, a kill
-  chain, score popups, gun recoil, warp-in arrivals and speed lines under
-  boost round it out. Engines ease down in a fight so the ship never
-  out-shines what is shooting at it.
-- **Shard magnetism.** Shards break orbit and chase the ship once you are close,
-  so collecting them is "fly roughly there" rather than "thread a needle at 34
-  units a second". A visitor did not come here to play a bullet-hell.
-- **Gate depth fade.** Corridor rings fade by view depth in an injected shader
-  chunk, so a gate sweeping past the camera never becomes a white bar.
-- **One content source.** `src/data/` feeds both the 3D dossiers and the written
-  brief, so the two can never drift apart.
-- **Every sector stops.** Breaking a node opens its dossier; so does flying back
-  to one you already opened. Nothing rolls silently past a chapter. A re-read
-  approach spawns no waves and cruises at 110 m/s rather than 68, because that
-  stretch of corridor has nothing left to show — which takes a full replay from
-  56 seconds of flying to 39.
+~~~sh
+npx playwright install chromium
+npm test
+~~~
 
-### Debugging
+The build checks the application and Vite configuration with strict TypeScript and produces a static site in `dist/`. The portfolio tests serve it under `/Knotz3DPortfolio/`, exercise mobile and desktop interactions and run axe on important page and dialog states. The tests also check public metadata, profile links, both paper sizes and fallbacks for limited graphics, scripting or connectivity.
 
-From the browser console:
+For a shorter pass across Firefox and WebKit, use `npx playwright install firefox webkit` and `npm run test:compat`. The video checks require an H.264 decoder.
 
-- `window.SIGNAL.debug()` — distance along the route, offset, speed, barrier,
-  hull, mission phase, objective, hostiles, particle count, quality tier,
-  per-node state, time dilation, kill chain, and the score's mood, track, tempo,
-  bar and live output level in dBFS.
-- `window.SIGNAL.goto('<sectorId>')` — jump straight to a sector.
-- `window.SIGNAL.restart()` — fly the corridor again from ORIGIN, keeping
-  every shard, rank and award.
-- `window.SIGNAL.forceDossier()` — open the current dossier without fighting
-  for it.
-- `?tier=0|1|2` pins the quality tier.
+To exercise SIGNAL after the build, run `npm run smoke`. It starts and closes its own local preview. The full pass includes a hands-off flight. See [SIGNAL maintenance](docs/signal.md) for controls, saves, render quality and test options. Both test scripts accept `CHROMIUM_PATH` for a local Chromium executable.
 
-## Editing the content
+## Update the work
 
-Everything the site says lives in three files:
+- Edit [the homepage](index.html) for Jay’s introduction, roles, contact details and structured data.
+- Edit [the catalog](src/portfolio/catalog.ts) for ordering, categories, project descriptions, status, tools and links. A project can belong to more than one category.
+- Edit [the story fragments](work/) for the longer text and media. For a new entry, pair its slug with a matching HTML file, add its cover dimensions to [the templates](src/portfolio/pages.ts) and update [the sitemap](public/sitemap.xml) and [browser checks](scripts/portfolio-smoke.mjs).
+- Keep the Dazzle Divas examples local, with sample jobs and public images. The Art Lab sample edits text and brightness locally. Neither demo contacts an AI service. Civic Shadows has approval for in-game imagery and an in-development label.
+- For changes to the artwork, see [the illustration and capture notes](scripts/art/README.md). The checked-in images keep Blender out of the site build.
 
-- `src/data/profile.ts` — name, contact, pitch, headline stats
-- `src/data/content.ts` — ventures, projects, career, education, services, skills
-- `src/data/sectors.ts` — how that content is laid out across the six sectors,
-  including each sector's position, colour, shard count and locked bonus block
+After changing the homepage, project titles, summaries or covers, regenerate the PDF and social cards from a production build.
 
-Adding a project means adding an entry to `projects` and referencing its id from
-a sector's `cards` block. The brief picks it up automatically.
+~~~sh
+npm run build
+npm run build:media
+npm run build
+npm run test:portfolio
+~~~
 
-## Deploy
+The second build copies the refreshed files from `public/` into `dist/`. The export checks that the profile is one page and contains public links.
 
-> **Current state:** v3.1 — the adaptive score and the juice pass — is merged to `main`. Vercel
-> redeploys automatically; **GitHub Pages does not** — run `npm run deploy` after every merge or
-> the mirror below keeps serving the previous version from an indexed URL. `handoff.json` tracks
-> what is outstanding.
+## Static pages and project data
 
-`base` is `'./'`, so the build works from any path.
+The seven public pages, the [standalone game](signal.html) and the [missing-page screen](public/404.html) work as static files. Unknown page requests in development and preview return the same 404 screen. For a different subdirectory host, update the base selection in the 404 page as well as the canonical links.
 
-- **Vercel — production:** <https://knotz3d-portfolio.vercel.app/>. Redeploys
-  automatically on push to `main`. `vercel.json` pins the framework, `npm ci`,
-  `npm run build` and `dist/`, so the deploy does not depend on dashboard
-  settings left over from the previous app. Node is pinned to 22.x via `engines`.
-- **GitHub Pages — mirror:** <https://knotenvy.github.io/Knotz3DPortfolio/>.
-  Does *not* update automatically; run `npm run deploy` after any change to
-  `main`, or it will serve a stale résumé from an indexed URL.
+[The index generator](src/portfolio/discovery.ts) selects the public title, URL, categories, summary, role, status and applicable content warning for each featured project. Vite serves the same three files in development and production.
 
-The absolute `og:image`, `og:url`, `canonical` and JSON-LD `url` in `index.html`
-all point at the Vercel URL — social scrapers need absolute paths. If the site
-moves to a custom domain, update those and the `seo` block in `handoff.json`.
+- `projects.json` is the read-only project list in display order.
+- `llms.txt` uses the [llms.txt reading list format](https://llmstxt.org/) to link the work, profile and contact section.
+- `ai-catalog.json` uses [Agentic Resource Discovery](https://github.com/ards-project/ard-spec) to describe the single public GET operation. It contains an OpenAPI description of the static project list. No staff service or private endpoint is registered.
 
-## How this was built
+## Publishing
 
-Written with AI assistance, directed and reviewed by me, start to finish.
+Vercel is the [canonical host](https://knotz3d-portfolio.vercel.app/). The [GitHub Pages mirror](https://knotenvy.github.io/Knotz3DPortfolio/) runs the same output under a subdirectory. Vercel follows the configured production branch. The mirror publishes separately with `npm run deploy`, which writes to `gh-pages`. That command is a release action.
 
-That is not a disclaimer, it is the point. I sell AI systems to people who run
-real businesses, and the honest version of that pitch is not "a machine wrote
-it while I watched". Every decision here — the rail instead of free flight, the
-résumé as the reward rather than the decoration, defaulting phones to the
-written brief, the assist ladder that eventually plays the game for you rather
-than letting a non-gamer hit a wall — is mine, and so is every judgement about
-what was good enough to keep. The engine is raw Three.js with one runtime
-dependency, and I can walk you through any file in it.
+Use the same revision for both hosts and verify the home page, a nested story, the PDF, a missing URL, the public project index and the return link from SIGNAL. Keep [the handoff](handoff.json) current when a release is verified.
 
-What the tooling bought was iteration speed: the whole thing went through five
-rounds of adversarial review, and the regression suite in `scripts/smoke.mjs`
-exists because a shader silently failed to compile for two of them and nothing
-behavioural caught it. Each check in that file is annotated with the specific
-bug it exists to prevent. That is the working style you are hiring.
+## License
 
-`handoff.json` is the state-of-the-project record: what is deployed where, what
-is still open, which content is unverified, and the decisions behind the build.
-Update it whenever something material changes.
-
-## Licence
-
-MIT for the code. The written content, résumé and business details are Jay W.
-Snyder's.
-
----
-
-**Hacktivate Nation Studios** · [Games & devlogs](https://hacktivatenation.itch.io/) · [YouTube](https://www.youtube.com/@hacktivatenation) · [Build updates on X](https://x.com/Hacktivate16708)
+The code retains its MIT license. Jay W. Snyder’s writing and business information, game art, photography, trademarks and other media retain their respective rights. The [font directory](public/fonts/) includes the font licenses.

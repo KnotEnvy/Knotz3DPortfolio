@@ -1,4 +1,3 @@
-import './styles/index.css';
 import * as THREE from 'three';
 
 import { Engine } from './core/Engine';
@@ -23,9 +22,8 @@ import { Hud } from './ui/Hud';
 import { Codex } from './ui/Codex';
 import { Toasts } from './ui/Toast';
 import { Terminal } from './ui/Terminal';
-import { Boot } from './ui/Boot';
 import { TopBar } from './ui/TopBar';
-import { buildBrief } from './ui/Brief';
+import { showBrief } from './ui/Brief';
 import { Complete } from './ui/Complete';
 import { MissionCard } from './ui/MissionCard';
 import { Overlay } from './ui/Overlay';
@@ -44,10 +42,9 @@ const MAX_STEPS = 5;
  * 60 Hz laptop and a 165 Hz monitor. Anything frame-rate dependent in a game
  * with projectiles is a bug waiting for a fast machine.
  */
-class App {
+export class App {
   private engine: Engine;
   private state = new GameState();
-  private audio = new AudioEngine();
   private input: Input;
   private world: World;
   private ship: Ship;
@@ -64,7 +61,7 @@ class App {
   private codex: Codex;
   private toasts: Toasts;
   private terminal: Terminal;
-  private boot: Boot;
+  private revealTimer = 0;
   private topbar: TopBar;
   private complete: Complete;
   private card: MissionCard;
@@ -103,9 +100,10 @@ class App {
   private wasBoosting = false;
   private proj = new THREE.Vector3();
 
-  constructor() {
+  constructor(private audio: AudioEngine) {
     const canvas = document.getElementById('stage') as HTMLCanvasElement;
     this.ui = document.getElementById('ui') as HTMLElement;
+    this.ui.tabIndex = -1;
 
     this.engine = new Engine(canvas);
     this.input = new Input(canvas);
@@ -174,10 +172,6 @@ class App {
 
     this.director = new Director(this.world.route, this.combat, this.pickups, this.world.sectors, this.state);
 
-    // Park the ship for the title card so there is a live scene behind it.
-    this.ship.reset(this.world.route, 40);
-    this.rig.snap(this.ship);
-
     /* ------------------------------------------------------------- UI */
     this.toasts = new Toasts(this.ui);
     this.hud = new Hud(this.ui, this.state, this.input.coarse);
@@ -236,30 +230,8 @@ class App {
 
     this.hud.onJump((id) => this.warpTo(id));
 
-    // In normal document flow, not inside the fixed #ui overlay — otherwise the
-    // page cannot scroll and in-page anchors go nowhere.
-    document.body.append(buildBrief({ launch: () => this.setBrief(false) }));
-
-    this.boot = new Boot(this.ui, { launch: () => this.start(), brief: () => this.setBrief(true) }, this.state.data.seenIntro);
-
-    this.audio.setMusic(this.state.data.music);
     this.wireEvents();
     this.warmUp();
-
-    // Render one frame behind the boot screen so the world is already alive.
-    this.lastFrame = performance.now();
-    this.tick(this.lastFrame);
-
-    // Reduced motion, or a phone: hand over the document instead.
-    //
-    // Reduced motion is checked on every visit, not only the first. Someone who
-    // asked their operating system for less motion did not stop meaning it
-    // because they have been here before, and this experience is camera shake,
-    // screen punch and chromatic aberration from end to end.
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const smallTouch = this.input.coarse && Math.min(window.innerWidth, window.innerHeight) < 820;
-    if (reduce || (smallTouch && !this.state.data.seenIntro)) this.setBrief(true);
-    else this.boot.focus();
   }
 
   /* ------------------------------------------------------------------ */
@@ -293,7 +265,7 @@ class App {
     bus.on('assist:hint', ({ text }) => this.hud.setAssist(text));
     bus.on('assist:autofire', () => {
       this.toasts.push('Auto-fire engaged', 'Your guns will fire on their own from here', 'shard');
-      this.hud.setAssist('Auto-fire engaged — steer with the mouse');
+      this.hud.setAssist(this.input.coarse ? 'Auto-fire engaged. Drag to steer.' : 'Auto-fire engaged. Steer with the mouse or WASD.');
     });
     bus.on('assist:skip', ({ on }) => {
       this.hud.setSkipOffer(on, () => this.director.skipToDossier(this.ship));
@@ -342,12 +314,13 @@ class App {
         // XP to award a second time — just the chapter, handed straight back.
         this.audio.enterSector();
       }
-      // Let the detonation land before the panel takes the screen. Shortened
-      // from 1.5s: the objective already reads "Dossier recovered — read it,
-      // then continue", and pointing at a panel that does not exist yet is
-      // worse than a slightly hurried transition.
-      window.setTimeout(() => {
-        if (!this.briefMode) this.codex.open(id, true);
+      // Ignore an outgoing sector if the player jumps during its explosion.
+      this.card.hide();
+      this.revealTimer = window.setTimeout(() => {
+        if (this.director.phase === 'dossier' && this.director.currentSectorId === id) {
+          this.terminal.toggle(false);
+          this.codex.open(id, true);
+        }
       }, broken ? 850 : 220);
     });
 
@@ -359,9 +332,11 @@ class App {
     });
 
     bus.on('complete', () => {
-      this.toasts.push('Signal complete', 'Every sector decrypted', 'trophy');
-      window.setTimeout(() => {
-        if (!this.briefMode) this.complete.show();
+      this.revealTimer = window.setTimeout(() => {
+        if (this.director.phase === 'complete') {
+          this.terminal.toggle(false);
+          this.complete.show();
+        }
       }, 1200);
     });
 
@@ -369,23 +344,10 @@ class App {
     // with the ship parked in the dark and no way on. Running out of road now
     // puts the card — and the ask on it — back on screen.
     bus.on('run:parked', () => {
-      if (!this.briefMode) this.complete.show();
+      this.complete.show();
     });
 
     document.addEventListener('keydown', (e) => this.onKey(e));
-
-    document.querySelector('.skip')?.addEventListener('click', () => this.setBrief(true));
-    // Audio may only start from a gesture. Any first key or click on the page
-    // counts, so the title card gets its music the moment the visitor touches
-    // anything — not only once they commit to Launch.
-    const firstGesture = () => {
-      this.audio.unlock();
-      this.audio.setMuted(this.state.data.muted);
-      window.removeEventListener('pointerdown', firstGesture, true);
-      window.removeEventListener('keydown', firstGesture, true);
-    };
-    window.addEventListener('pointerdown', firstGesture, true);
-    window.addEventListener('keydown', firstGesture, true);
 
     // A backgrounded tab should not keep flying and firing — but coming back
     // must resume. An earlier version only reset the clock on return and left
@@ -408,11 +370,23 @@ class App {
   }
 
   private onKey(e: KeyboardEvent): void {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (this.briefMode) {
+      if (e.key === 'Escape' || e.key.toLowerCase() === 'b') this.setBrief(false);
+      return;
+    }
+    if (this.complete.isOpen || this.overlay.isOpen) {
+      if (e.key === 'Escape') {
+        if (this.overlay.isOpen) this.overlay.close();
+        else this.complete.hide();
+      } else if (this.overlay.isOpen && ['h', '?'].includes(e.key.toLowerCase())) this.overlay.close();
+      return;
+    }
     const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
 
     if (e.key === '`' || e.key === '~') {
       e.preventDefault();
-      this.terminal.toggle();
+      if (!this.codex.isGating) this.terminal.toggle();
       return;
     }
     if (typing) {
@@ -420,9 +394,7 @@ class App {
       return;
     }
     if (e.key === 'Escape') {
-      if (this.complete.isOpen) this.complete.hide();
-      else if (this.terminal.isOpen) this.terminal.toggle(false);
-      else if (this.overlay.isOpen) this.overlay.close();
+      if (this.terminal.isOpen) this.terminal.toggle(false);
       else if (this.codex.isOpen) this.codex.close();
       else this.togglePause();
       return;
@@ -436,51 +408,20 @@ class App {
   /* ------------------------------------------------------------------ */
 
   private warmUp(): void {
-    // Compile shaders and upload geometry before the visitor presses Launch, so
-    // the first second of flight is not a stutter. The labels are honest: these
-    // are the actual stages, they just happen faster than they read.
-    const stages = [
-      'Building the route',
-      'Compiling shaders',
-      'Uploading geometry',
-      'Seeding the nebula',
-      'Arming systems',
-      'Ready',
-    ];
-    let step = 0;
-    const advance = () => {
-      this.boot.setProgress(step / (stages.length - 1), stages[step]);
-      if (step === 1) {
-        // three's compile() walks visible objects only, and nearly everything
-        // that matters in a fight — every pooled hostile, the node cores, the
-        // speed lines — starts hidden. So this stage used to compile the scenery
-        // and nothing else, and the first wave compiled its materials on the
-        // spot: a hitch at the exact moment the first fight starts, long enough
-        // on a slow GPU to drain the music scheduler and drop the score out.
-        // Reveal everything for the compile, then put it back; nothing renders
-        // in between.
-        const hidden: THREE.Object3D[] = [];
-        this.engine.scene.traverse((o) => {
-          if (!o.visible) {
-            hidden.push(o);
-            o.visible = true;
-          }
-        });
-        this.engine.renderer.compile(this.engine.scene, this.engine.camera);
-        for (const o of hidden) o.visible = false;
+    // Precompile pooled effects and enemies even though they start hidden.
+    const hidden: THREE.Object3D[] = [];
+    this.engine.scene.traverse((o) => {
+      if (!o.visible) {
+        hidden.push(o);
+        o.visible = true;
       }
-      step++;
-      if (step < stages.length) requestAnimationFrame(advance);
-    };
-    requestAnimationFrame(advance);
+    });
+    this.engine.renderer.compile(this.engine.scene, this.engine.camera);
+    for (const o of hidden) o.visible = false;
   }
 
-  private start(): void {
-    this.audio.unlock();
-    this.audio.setMuted(this.state.data.muted);
+  start(): void {
     this.state.markIntroSeen();
-    this.boot.hide();
-
     this.director.start(this.ship);
     this.rig.snap(this.ship);
     this.rig.addShake(0.5);
@@ -495,6 +436,7 @@ class App {
     this.lastFrame = performance.now();
 
     this.hintTimer = window.setTimeout(() => this.hud.fadeHint(), 14000);
+    this.tick(this.lastFrame);
   }
 
   /** Slow time to `scale` for `hold` seconds, then ease back. Never speeds up. */
@@ -553,42 +495,24 @@ class App {
     this.lastFrame = performance.now();
   }
 
-  private setBrief(on: boolean): boolean {
+  setBrief(on: boolean): boolean {
+    if (on === this.briefMode) return on;
     this.briefMode = on;
-    document.body.classList.toggle('brief-mode', on);
-    document.documentElement.classList.toggle('brief-mode', on);
-    this.state.setBrief(on);
-    this.topbar.syncBrief(on);
-
     if (on) {
-      // Reset the accent to the brand colour. It tracks the current sector while
-      // flying, and a brief rendered in whatever hue the visitor happened to
-      // stop in reads like a different site every time.
-      document.documentElement.style.setProperty('--accent', '#4de1c1');
-      this.boot.hide();
-      this.running = false;
       this.terminal.toggle(false);
       this.overlay.close();
       this.card.hide();
-      this.touch?.setVisible(false);
-      window.scrollTo(0, 0);
+      this.audio.setMood('silent');
+      this.audio.setMuted(true);
     } else {
-      window.scrollTo(0, 0);
-      this.lastFrame = performance.now();
-      this.audio.unlock();
       this.audio.setMuted(this.state.data.muted);
-      // Coming out of the brief without ever having launched has to start the
-      // run properly, or the visitor gets a HUD over a parked ship.
-      if (!this.state.data.seenIntro || this.director.phase === 'idle') {
-        this.state.markIntroSeen();
-        this.boot.hide();
-        this.director.start(this.ship);
-        this.rig.snap(this.ship);
-      }
-      this.running = true;
-      this.paused = false;
-      this.hud.setVisible(true);
-      this.touch?.setVisible(true);
+      this.lastFrame = performance.now();
+    }
+    this.state.setBrief(on);
+    showBrief(on);
+    if (!on) {
+      const target = this.codex.isGating ? '.codex__continue' : '#ui';
+      document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
     }
     return on;
   }
@@ -606,10 +530,10 @@ class App {
     if (this.briefMode) this.setBrief(false);
     if (!this.state.data.seenIntro) this.state.markIntroSeen();
 
-    this.boot.hide();
+    window.clearTimeout(this.revealTimer);
     this.complete.hide();
     this.overlay.close();
-    this.codex.close();
+    this.codex.close(false);
     this.terminal.toggle(false);
 
     place();
@@ -661,7 +585,7 @@ class App {
       return;
     }
 
-    const simulating = this.running && !this.paused;
+    const simulating = this.running && !this.paused && !this.terminal.isOpen && !this.complete.isOpen;
 
     // Ease out of a hit-stop in real time, whatever the simulation is doing.
     if (this.dilationHold > 0) this.dilationHold -= dt;
@@ -673,7 +597,7 @@ class App {
       let steps = 0;
       // Controls are suppressed while a panel owns the screen, but the world
       // keeps moving so the backdrop never freezes.
-      const controls = !this.terminal.isOpen && !this.codex.isOpen && !this.complete.isOpen;
+      const controls = !this.codex.isOpen;
       while (this.accumulator >= FIXED_STEP && steps < MAX_STEPS) {
         const input = this.input.sample(controls);
         this.ship.step(input, FIXED_STEP, this.elapsed, this.world.route);
@@ -705,18 +629,7 @@ class App {
         this.hintTimer = window.setTimeout(() => this.hud.fadeHint(), 9000);
       }
     } else {
-      // Idle drift behind the boot screen and while paused: the scene breathes,
-      // nothing simulates.
       this.elapsed += dt;
-      if (!this.running) {
-        this.ship.distance += 16 * dt;
-        this.ship.step(
-          { steer: Math.sin(this.elapsed * 0.3) * 0.35, pitch: 0, boost: 0, fire: false, brake: false },
-          dt,
-          this.elapsed,
-          this.world.route,
-        );
-      }
     }
 
     this.world.setLabelled(this.director.targetIndex);
@@ -830,40 +743,8 @@ class App {
   }
 }
 
-function fallback(message: string): void {
-  document.body.classList.add('brief-mode');
-  document.documentElement.classList.add('brief-mode');
-  const brief = buildBrief();
-  const note = document.createElement('p');
-  note.className = 'brief__notice';
-  note.textContent = message;
-  brief.querySelector('.brief__wrap')?.prepend(note);
-  document.body.append(brief);
-}
-
-/** WebGL is not guaranteed. If it is missing, the brief still is. */
-function hasWebGL(): boolean {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
-
 declare global {
   interface Window {
     SIGNAL?: App;
   }
-}
-
-if (hasWebGL()) {
-  try {
-    window.SIGNAL = new App();
-  } catch (err) {
-    console.error('SIGNAL failed to start', err);
-    fallback('The interactive experience could not start on this device — here is the written brief.');
-  }
-} else {
-  fallback('This browser does not support WebGL — here is the written brief.');
 }

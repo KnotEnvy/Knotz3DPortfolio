@@ -139,6 +139,9 @@ export class Engine {
   private applyTier(tier: QualityTier): void {
     this.tier = tier;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier.pixelRatio));
+    // Keep the post-processing buffers in sync with the renderer. EffectComposer
+    // otherwise retains the ratio it observed during construction.
+    this.composer.setPixelRatio(this.renderer.getPixelRatio());
     this.bloomPass.strength = tier.bloomStrength;
     this.compositePass.uniforms.amount.value = tier.grain ? 0.028 : 0;
     if (tier.aa === 'smaa') void this.loadSmaa();
@@ -158,7 +161,8 @@ export class Engine {
       const at = this.composer.passes.indexOf(this.outputPass);
       this.composer.insertPass(pass, at < 0 ? this.composer.passes.length : at);
       this.smaaPass = pass;
-      pass.setSize(window.innerWidth, window.innerHeight);
+      const px = this.renderer.getPixelRatio();
+      pass.setSize(window.innerWidth * px, window.innerHeight * px);
       this.applyAa();
     } catch {
       // Offline or blocked: FXAA carries on covering it.
@@ -189,7 +193,7 @@ export class Engine {
     this.compositePass.uniforms.resolution.value.set(w * px, h * px);
     // FXAA works in texel units, so it needs the buffer size, not the CSS size.
     this.fxaaPass.material.uniforms.resolution.value.set(1 / (w * px), 1 / (h * px));
-    this.smaaPass?.setSize(w, h);
+    this.smaaPass?.setSize(w * px, h * px);
   };
 
   /** Targets for the post drivers; the render step eases toward them. */

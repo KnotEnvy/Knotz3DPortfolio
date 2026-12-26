@@ -1,0 +1,55 @@
+<h2>Between checkout and check-in</h2>
+<p>I own Dazzle Divas Cleaning in Volusia County. On a turnover day, I need to know who can take the next job, which rooms still need attention and what we can show a property manager when we’re done.</p>
+<p>I built the Hub around the way our crew works. A cleaner checks off a room and takes the photos right there. If the connection drops, the phone queues that work and sends it when it’s back online. After review, we can share a report with the client while keeping our staff notes private.</p>
+<figure class="switcher hub-views">
+  <div class="scene-picker" role="group" aria-label="Field app views" hidden>
+    <button type="button" aria-pressed="true">Today</button>
+    <button type="button" aria-pressed="false">Dispatch</button>
+    <button type="button" aria-pressed="false">Report</button>
+  </div>
+  <div class="scene-deck">
+    <picture>
+      <source media="(max-width: 600px)" srcset="/images/today-mobile.webp" width="950" height="1178">
+      <img src="/images/dazzle-hub.webp" width="1728" height="1152" loading="lazy" draggable="false" alt="The Hub’s Today view shows an assistant proposal waiting for approval.">
+    </picture>
+    <picture>
+      <source media="(max-width: 600px)" srcset="/images/dispatch-mobile.webp" width="950" height="1102">
+      <img src="/images/dispatch.webp" width="1660" height="886" loading="lazy" draggable="false" alt="Dispatch view highlighting a job that still needs a crew assignment.">
+    </picture>
+    <picture>
+      <source media="(max-width: 600px)" srcset="/images/proof-mobile.webp" width="950" height="1178">
+      <img src="/images/proof.webp" width="1710" height="1216" loading="lazy" draggable="false" alt="An example completion report with room checklists and photos of the finished work.">
+    </picture>
+  </div>
+  <figcaption>Dazzle Divas Cleaning Hub with demo data. These local captures use sample jobs and public company photos.</figcaption>
+</figure>
+<h2>Who’s free tomorrow?</h2>
+<p>That’s a question I want answered quickly. Changing someone’s schedule is a different decision. The AI assistant can read dispatch and propose a change. An admin has to approve it before it reaches the crew.</p>
+<section id="dispatch" class="dispatch-demo" aria-labelledby="dispatch-title" hidden>
+  <div class="demo-label"><img width="40" height="40" alt="" src="/images/butterfly.svg" loading="lazy"><span class="micro">Dispatch demo</span></div>
+  <h3 id="dispatch-title">Tomorrow’s turnover</h3>
+  <p class="dispatch-job"><span>Beach condo</span> <span>Booked for <strong data-start>10 AM</strong></span></p>
+  <div class="schedule" aria-hidden="true">
+    <span class="arrival">3 PM check-in</span>
+    <div class="schedule-track"><span>2h clean</span></div>
+    <div class="hours"><span>10 AM</span><span>Noon</span><span>2 PM</span><span>4 PM</span></div>
+  </div>
+  <fieldset class="checkout">
+    <legend>Guests want a late checkout. Try a time.</legend>
+    <label><input name="checkout" type="radio" value="11" checked><span>11 AM</span></label>
+    <label><input name="checkout" type="radio" value="12"><span>Noon</span></label>
+    <label><input name="checkout" type="radio" value="14"><span>2 PM</span></label>
+  </fieldset>
+  <p class="proposal" role="status"></p>
+  <div class="demo-controls">
+    <button type="button" class="button dark" data-approve>Approve change</button>
+    <button type="button" class="quiet-link" data-decline>Dismiss</button>
+  </div>
+  <p class="demo-note">This simulation uses sample jobs. No messages or schedule changes leave your browser.</p>
+</section>
+<h2>Same business, different audience</h2>
+<p>On the public website I gave assistants access to seven read-only tools. They can look up our service area, explain pricing and prepare a quote link using the same information a visitor reads. The customer chooses whether to send the request.</p>
+<figure>
+  <img width="1600" height="1056" src="/images/dazzle-site.webp" loading="lazy" alt="The Dazzle Divas Cleaning home page with service details, a quote link and a towel swan photo.">
+  <figcaption>The public storefront. The cover illustration pairs a real turnover photo with an example checklist.</figcaption>
+</figure>

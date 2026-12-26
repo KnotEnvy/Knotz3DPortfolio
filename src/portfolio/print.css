@@ -1,0 +1,44 @@
+/* Print the same six projects even if a visitor was filtering the index. */
+.print-only { display: none; }
+
+@media print {
+  @page { margin: 13mm 15mm; }
+  html:root { color-scheme: light; background-color: white; print-color-adjust: exact; }
+  html:has(dialog[open]) { overflow: visible; }
+  /* Vite can emit shared CSS after the page bundle. Keep print overrides
+     scoped to the home page regardless of stylesheet order. */
+  body#top {
+    .mast, .profile-download, .intro-links, .location-dash, time, .hero-art, .album, .arcade,
+    .cover, .tile-arrow, .filters, .about-copy p + p, .roles .icon,
+    .contact-main h2, .colophon, button, dialog, .skip, .sr-only { display: none !important; }
+    .wrap { width: 100%; }
+    .print-only, .project-tile[hidden] { display: block !important; }
+    .intro, .intro-copy { display: block; width: 100%; min-height: auto; padding: 0; }
+    .location { font-size: 9pt; margin-bottom: 6mm; gap: 2mm; }
+    .location a { margin-left: auto; text-transform: none; }
+    .intro h1 { font-size: 46pt; white-space: nowrap; }
+    .intro h1 > span { display: inline; }
+    .intro h1 .sprite { position: absolute; right: 0; top: 11mm; width: 12mm; height: 12mm; margin: 0; }
+    .intro-copy p { max-width: 41em; margin: 5mm 0 7mm; font-size: 13pt; line-height: 1.32; }
+    .section, .about { display: block; padding: 6mm 0; }
+    .section h2 { font-size: 22pt; }
+    .work-head { margin-bottom: 5mm; }
+    .projects { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6mm 7mm; }
+    .caption { display: block; margin: 0; }
+    .caption::after { display: none; }
+    .caption h3 { font-size: 13.5pt; padding-left: 6.5mm; }
+    .serial { padding: 0; left: 0; top: .5mm; background: transparent; font-size: 9pt; color: #aa3511; }
+    .caption p { margin-top: 1.1mm; font-size: 10pt; line-height: 1.3; }
+    .caption p.print-only { margin-top: 1.8mm; color: var(--ink); font-size: 11pt; line-height: 1.34; text-wrap: pretty; }
+    .about-copy p:first-of-type { margin-top: 3mm; max-width: none; font-size: 12pt; line-height: 1.38; }
+    .roles { margin-top: 3mm; }
+    .roles li { border: none; }
+    .roles a { font-size: 11pt; padding: 1mm 0; }
+    .roles small { display: inline; margin-left: 2.5mm; font-size: 11pt; }
+    .contact, .contact-main { padding: 0; background: white; color: var(--ink); }
+    .contact-info { flex-direction: row; align-items: center; justify-content: space-between; margin: 0; padding-top: 3.8mm; border-top: 1.5pt solid var(--accent); }
+    .email a { font-size: 13pt; }
+    .contact-info nav { gap: 4mm; }
+    .contact-info .quiet-link { font-size: 9pt; padding: 0; }
+  }
+}

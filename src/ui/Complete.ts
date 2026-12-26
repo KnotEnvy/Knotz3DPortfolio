@@ -1,5 +1,4 @@
 import { el, icons } from './dom';
-import { profile } from '../data/profile';
 import { ACHIEVEMENTS, type GameState } from '../game/GameState';
 
 export interface CompleteHandlers {
@@ -7,10 +6,6 @@ export interface CompleteHandlers {
   restart(): void;
 }
 
-/**
- * The payoff. Every shard recovered means the visitor has passed through all
- * six dossiers — which is the moment to ask for the conversation.
- */
 export class Complete {
   readonly root: HTMLElement;
   private stats: HTMLElement;
@@ -32,28 +27,14 @@ export class Complete {
       [
         el('div', { class: 'finale__card' }, [
           el('div', { class: 'finale__tag' }, [el('span', { html: icons.trophy }), el('span', { text: 'Transmission complete' })]),
-          el('h2', { class: 'finale__title', text: 'You read the whole thing.' }),
+          el('h2', { class: 'finale__title', text: 'Uplink established.' }),
           el('p', {
             class: 'finale__copy',
-            text:
-              'Every shard recovered. You just read a full résumé — six dossiers, ten projects, fifteen years of operating — by flying through it, and it did not feel like reading a résumé.',
-          }),
-          el('p', {
-            class: 'finale__copy',
-            text:
-              'That is the whole pitch. Attention is the scarcest thing your business competes for, and the right interface changes what people are willing to give you. Let us talk about what that looks like for your customers.',
+            text: 'You reached the last gate. Your next flight skips the fights at every gate you cleared. To fight them again, reset your progress in the pause menu.',
           }),
           this.stats,
           el('div', { class: 'finale__actions' }, [
-            el('a', {
-              class: 'btn btn--primary',
-              href: `mailto:${profile.email}?subject=Let%27s%20talk%20AI`,
-              text: 'Start a conversation',
-            }),
-            el('a', { class: 'btn', href: 'tel:+13863015775', text: profile.phone }),
-            // The run has an ending; without this it had no beginning to go
-            // back to, and the only way to fly the corridor again was the
-            // button that wipes every shard and award first.
+            el('a', { class: 'btn btn--primary', href: './#signal', text: '← Back to portfolio' }),
             el('button', {
               class: 'btn',
               type: 'button',
@@ -67,6 +48,17 @@ export class Complete {
     );
 
     parent.append(this.root);
+    this.root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const first = this.root.querySelector('a')!;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        this.closeBtn.focus();
+      } else if (!e.shiftKey && document.activeElement === this.closeBtn) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
   }
 
   show(): void {
@@ -85,11 +77,12 @@ export class Complete {
 
     this.root.classList.add('on');
     this.root.setAttribute('aria-hidden', 'false');
-    window.setTimeout(() => this.closeBtn.focus(), 400);
+    this.root.querySelector('a')!.focus();
   }
 
   hide(): void {
     if (!this.isOpen) return;
+    this.root.parentElement?.focus({ preventScroll: true });
     this.root.classList.remove('on');
     this.root.setAttribute('aria-hidden', 'true');
     this.handlers.close();

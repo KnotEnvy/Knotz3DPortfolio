@@ -1,0 +1,82 @@
+.game-error {
+  width: min(90vw, 26rem);
+  border-radius: 16px;
+  background-color: var(--paper);
+  padding: clamp(24px,4vw,36px);
+}
+.game-error h2 { font: 800 30px/1.02 var(--display); letter-spacing: -.044em; }
+.game-error p { margin: 1em 0 1.5em; line-height: 1.5; }
+[data-play][aria-busy] { cursor: progress; }
+.game {
+  color-scheme: dark;
+  width: min(710px, 94vw, calc(125dvh - 195px));
+  max-height: 95dvh;
+  padding: clamp(15px, 2vw, 26px);
+  background: #252624;
+  border: 1px solid #535451;
+  box-shadow: 0 22px 80px #13151159;
+  color: var(--paper);
+  border-radius: 24px;
+}
+.game[open] { animation: start-game .42s var(--ease); }
+@keyframes start-game {
+  from { opacity: 0; transform: perspective(900px) rotateY(-8deg) scale(.89) translateY(18px); }
+}
+.game-head, .game-options, .game-head h2, .game-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.game-head { margin-block: -5px clamp(12px,1.7vw,21px); }
+.game-head h2 { font-size: clamp(22px,2.4vw,33px); gap: .34em; text-transform: uppercase; font-stretch: 80%; letter-spacing: -.035em; }
+.game-head h2 svg { width: .98em; height: 1em; color: var(--accent); }
+.game-options { font-size: 14px; gap: clamp(10px,2vw,22px); }
+.game-options button { min-height: 42px; }
+.game-options button:disabled { opacity: .42; cursor: default; }
+.game-options button:not(:disabled):hover { color: #ff9e83; }
+.game-options [aria-pressed=true] { color: #ff9565; }
+.game-options .close { width: 42px; background-color: #ffffff14; }
+.race { position: relative; aspect-ratio: 320/236; overflow: hidden; border-radius: 10px; background: #291741; }
+.race canvas { width: 100%; height: 100%; image-rendering: pixelated; cursor: crosshair; touch-action: manipulation; }
+.race canvas:focus-visible { outline-offset: -2px; border-radius: inherit; }
+.game-cover {
+  position: absolute;
+  inset: 0;
+  background: #1e1228cc;
+  backdrop-filter: blur(4px);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+}
+.game-cover h3 { font: 850 clamp(34px,5vw,66px)/1 var(--display); letter-spacing: -.055em; }
+.game-cover p { font: 500 14px var(--mono); }
+.game-cover button { margin-top: 14px; min-height: 48px; }
+.game-controls { text-align: center; padding-top: clamp(15px,2vw,25px); gap: 12px; }
+.game-controls p { line-height: 1.45; font-size: 16px; letter-spacing: -.02em; font-weight: 550; }
+.game-controls p span { font-size: 14px; color: #c7c7bc; font-weight: 400; }
+.steer { display: grid; min-height: 52px; flex: 0 0 15%; border: 1px solid #ffffff54; border-radius: 14px; place-items: center; background: #ffffff09; }
+.steer:active { background: var(--accent); color: var(--ink); }
+.steer .icon { width: 28px; height: 28px; }
+.steer:first-child svg { transform: rotate(180deg); }
+@media (max-width: 550px), (max-height: 550px) {
+  .game { width: min(96vw,max(330px,90dvh)); padding: 12px; }
+  .game-head { margin: 0 0 8px; }
+  .game-head h2 { font-size: clamp(19px,5.2vw,25px); }
+  .game-options { font-size: 12px; gap: 12px; }
+  .game-options .close { width: 38px; min-height: 38px; }
+  .game-controls { gap: 6px; padding-top: 13px; }
+  .game-controls p,.game-controls p span { font-size: clamp(11px,3vw,14px); }
+  .steer { min-width: 44px; }
+}
+@media (max-height: 505px) and (min-aspect-ratio: 14/10) {
+  .game[open] { width: min(96vw, 185dvh); display: grid; grid-template-columns: 65% 1fr; column-gap: 12px; }
+  .race { grid-row: 1 / span 2; align-self: center; }
+  .game-head { flex-direction: column; justify-content: space-evenly; margin-bottom: 0; }
+  .game-head h2 { font-size: 21px; }
+  .game-options { gap: 9px; }
+  .game-controls { flex-wrap: wrap; padding: 6px 0; justify-content: space-around; }
+  .game-controls p { width: 100%; font-size: 12px; order: -1; }
+  .game-controls p span { display: none; }
+  .steer { flex-basis: 45%; }
+}
