@@ -21,16 +21,7 @@ interface Shard {
   spin: number;
 }
 
-/**
- * Data shards: the collectible that *is* the résumé.
- *
- * A shard drops from every kill and from the node, and each one unlocks a slice
- * of the sector's dossier. Which is why they always home in and always arrive —
- * a shard is a paragraph about Jay's career, and gating that behind a precision
- * pickup test would mean a client loses content for being bad at a game they
- * did not ask to play. The magnetism is not generosity, it is the whole point:
- * you shoot, the information comes to you.
- */
+/** Pooled shards burst outward on a kill, then home in on the ship. */
 export class Pickups {
   readonly group = new THREE.Group();
 

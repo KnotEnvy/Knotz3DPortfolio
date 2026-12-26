@@ -1,6 +1,6 @@
-import { el, icons, inline, hex, rgba } from './dom';
+import { el, icons, hex, rgba } from './dom';
 import { bus } from '../core/Events';
-import { sectorById, type Block, type SectorDef, type SectorId } from '../data/sectors';
+import { sectorById, type SectorDef, type SectorId } from '../data/sectors';
 import type { GameState } from '../game/GameState';
 
 /**
@@ -24,7 +24,6 @@ export class Codex {
   private lastFocus: Element | null = null;
   /** True when this dossier was opened by breaking a node, so flight is held. */
   private gating = false;
-  private focusTimer = 0;
 
   constructor(parent: HTMLElement, private state: GameState, private onContinue: () => void) {
     this.eyebrow = el('div', { class: 'codex__eyebrow' });
@@ -36,7 +35,7 @@ export class Codex {
     // syncScroll. A permanently focusable region is a permanent extra Tab stop
     // that does nothing on the short dossiers, which is the kind of dead press
     // that makes a keyboard user think the trap is broken.
-    this.body = el('div', { class: 'codex__body scroll', role: 'region', 'aria-label': 'Dossier content' });
+    this.body = el('div', { class: 'codex__body scroll', role: 'region', 'aria-label': 'Field note text' });
 
     // The single most important control in the game. Breaking a node stops the
     // ship and opens the dossier; this button is how the visitor says "read it,
@@ -55,20 +54,16 @@ export class Codex {
     this.closeBtn = el('button', {
       class: 'codex__close',
       type: 'button',
-      'aria-label': 'Close dossier',
+      'aria-label': 'Close field note',
       html: icons.close,
       onclick: () => this.close(),
     }) as HTMLButtonElement;
 
-    // Measured on THE FORGE: 1691px of dossier inside a 699px window — nearly
-    // two and a half screens — with a full-width Continue button pinned under
-    // it and a hairline scrollbar as the only clue. The payoff of the entire
-    // game was the thing most likely to be skipped, so the panel now says
-    // outright how much is left and offers to take you there.
+    // Keep the next page reachable even when the footer hides the scrollbar.
     this.more = el('button', {
       class: 'codex__more',
       type: 'button',
-      'aria-label': 'Scroll down through the dossier',
+      'aria-label': 'Scroll down through the field note',
       onclick: () => this.body.scrollBy({ top: this.body.clientHeight * 0.85, behavior: 'smooth' }),
     }, [el('span', { class: 'codex__moreText' }), el('span', { class: 'codex__moreArrow', text: '↓' })]);
     this.moreText = this.more.querySelector('.codex__moreText') as HTMLElement;
@@ -79,10 +74,11 @@ export class Codex {
 
     this.root = el(
       'aside',
-      { class: 'codex', role: 'complementary', 'aria-label': 'Sector dossier', 'aria-hidden': 'true' },
+      { class: 'codex', role: 'complementary', 'aria-label': 'Sector field note', 'aria-hidden': 'true' },
       [
         el('header', { class: 'codex__head' }, [
           el('div', {}, [this.eyebrow, this.title, this.sub]),
+          el('a', { class: 'exit', href: './#signal', text: '← Portfolio' }),
           this.closeBtn,
         ]),
         el('div', { class: 'codex__progress' }, [this.pips, this.pipLabel]),
@@ -112,6 +108,7 @@ export class Codex {
     });
 
     this.root.addEventListener('keydown', (e) => this.onKeydown(e));
+    new ResizeObserver(() => this.syncScroll()).observe(this.body);
   }
 
   get isOpen(): boolean {
@@ -134,17 +131,6 @@ export class Codex {
     this.root.setAttribute('aria-hidden', 'false');
     this.body.scrollTop = 0;
     this.syncScroll();
-    // Move focus into the panel. Without this a keyboard user is handed a
-    // scrollable region they have no way to reach.
-    //
-    // Deferred until the panel has actually finished arriving. It is
-    // `visibility: hidden` until the opening transition settles, and focus()
-    // on an element that is not yet visible fails silently — which is how this
-    // shipped looking correct and doing nothing, and why a fixed short retry
-    // window was not enough either.
-    // While the ship is held for reading, the panel really is modal: say so, so
-    // that assistive tech announces it as a dialog rather than as a sidebar the
-    // reader is free to wander out of.
     if (gating) {
       this.root.setAttribute('role', 'dialog');
       this.root.setAttribute('aria-modal', 'true');
@@ -152,22 +138,26 @@ export class Codex {
       this.root.setAttribute('role', 'complementary');
       this.root.removeAttribute('aria-modal');
     }
-    this.focusWhenReady(gating ? this.continueBtn : this.body);
+    // .codex.on switches visibility immediately. Focus before returning so the
+    // next keystroke works, without a timer stealing focus back after Tab.
+    (gating ? this.continueBtn : this.closeBtn).focus({ preventScroll: true });
     bus.emit('codex:open', { id });
   }
 
-  close(): void {
+  close(advance = true): void {
     if (!this.isOpen) return;
-    window.clearTimeout(this.focusTimer);
+    bus.emit('codex:close', undefined);
+    if (this.root.contains(document.activeElement)) {
+      this.root.parentElement?.focus({ preventScroll: true });
+      if (this.lastFocus instanceof HTMLElement) this.lastFocus.focus({ preventScroll: true });
+    }
     this.root.classList.remove('on');
     this.root.setAttribute('aria-hidden', 'true');
-    if (this.lastFocus instanceof HTMLElement) this.lastFocus.focus();
-    bus.emit('codex:close', undefined);
     // Dismissing a gating dossier still has to release the ship, or the visitor
     // is left hovering in front of a dead node with no way forward.
     if (this.gating) {
       this.gating = false;
-      this.onContinue();
+      if (advance) this.onContinue();
     }
   }
 
@@ -203,8 +193,7 @@ export class Codex {
     // Anywhere inside the panel, not just inside the scroll pane. Focus lands on
     // Continue when a node breaks, so requiring focus to be in the pane meant
     // the arrow keys did nothing at the exact moment the dossier opens — the
-    // one moment a reader is certain to press them. It also raced the deferred
-    // focus, which is how this passed a test run and failed the next.
+    // one moment a reader is certain to press them.
     if (e.key in SCROLL && this.isOpen && this.root.contains(document.activeElement)) {
       const step = e.key === 'PageDown' || e.key === 'PageUp'
         ? SCROLL[e.key] * this.body.clientHeight * 0.85
@@ -241,28 +230,6 @@ export class Codex {
     }
   }
 
-  /**
-   * Focus a control once the panel is genuinely visible.
-   *
-   * Driven by transitionend where the browser offers it, with a polling
-   * fallback, and it gives up if the panel closes again in the meantime rather
-   * than yanking focus back from wherever the reader has moved on to.
-   */
-  private focusWhenReady(target: HTMLElement): void {
-    window.clearTimeout(this.focusTimer);
-    const deadline = performance.now() + 2000;
-
-    const attempt = () => {
-      if (!this.isOpen) return;
-      target.focus();
-      if (document.activeElement === target || performance.now() > deadline) return;
-      this.focusTimer = window.setTimeout(attempt, 90);
-    };
-
-    this.root.addEventListener('transitionend', attempt, { once: true });
-    this.focusTimer = window.setTimeout(attempt, 60);
-  }
-
   /** Update the "more below" affordance and the edge fade. */
   private syncScroll(): void {
     const el = this.body;
@@ -284,7 +251,7 @@ export class Codex {
     else el.removeAttribute('tabindex');
     if (hasMore) {
       const screens = remaining / Math.max(1, el.clientHeight);
-      this.moreText.textContent = screens > 1.4 ? `${Math.ceil(screens)} more screens` : 'More below';
+      this.moreText.textContent = screens > 1.4 ? `${Math.ceil(screens)} pages` : 'More';
     }
   }
 
@@ -302,11 +269,14 @@ export class Codex {
     this.root.style.setProperty('--accent', hex(def.color));
     this.root.style.setProperty('--accent-soft', rgba(def.color, 0.16));
 
-    this.eyebrow.textContent = def.code;
+    this.eyebrow.textContent = `${def.code} / Field note`;
     this.title.textContent = def.name;
     this.sub.textContent = def.subtitle;
 
-    const nodes: Node[] = def.blocks.map((b) => this.block(b));
+    const nodes: Node[] = [
+      el('p', { class: 'cx-lead', text: def.note }),
+      el('p', { class: 'cx-para', text: def.detail }),
+    ];
 
     const decrypted = this.state.isDecrypted(def.id);
     nodes.push(this.bonus(def, decrypted));
@@ -320,143 +290,18 @@ export class Codex {
   private bonus(def: SectorDef, unlocked: boolean): HTMLElement {
     const tag = el('div', { class: 'cx-bonus__tag' }, [
       el('span', { html: unlocked ? icons.unlock : icons.lock }),
-      el('span', { text: unlocked ? 'Classified — unlocked' : 'Classified — locked' }),
+      el('span', { text: unlocked ? 'Inside the engine' : 'More to recover' }),
     ]);
 
     const inner = unlocked
-      ? def.bonus.map((b) => this.block(b))
+      ? [el('p', { class: 'cx-para', text: def.bonus })]
       : [
           el('p', {
             class: 'cx-bonus__locked-copy',
-            text: `Recover all ${def.shards} data shards orbiting this sector to unlock.`,
+            text: `Recover all ${def.shards} shards in this sector to reveal the last detail.`,
           }),
         ];
 
     return el('div', { class: unlocked ? 'cx-bonus' : 'cx-bonus locked' }, [tag, ...inner]);
-  }
-
-  private block(b: Block): HTMLElement {
-    switch (b.t) {
-      case 'lead':
-        return el('p', { class: 'cx-lead', html: inline(b.text) });
-
-      case 'para':
-        return el('p', { class: 'cx-para', html: inline(b.text) });
-
-      case 'list':
-        return el(
-          'ul',
-          { class: 'cx-list' },
-          b.items.map((i) => el('li', { html: inline(i) })),
-        );
-
-      case 'stats':
-        return el(
-          'div',
-          { class: 'cx-stats' },
-          b.items.map((s) =>
-            el('div', { class: 'cx-stat' }, [
-              el('b', { text: s.value }),
-              el('span', { text: s.label }),
-              s.note ? el('em', { text: s.note }) : null,
-            ]),
-          ),
-        );
-
-      case 'cards':
-        return el(
-          'div',
-          {},
-          b.items.map((c) =>
-            el('article', { class: 'cx-card' }, [
-              el('h4', { text: c.title }),
-              c.sub ? el('p', { class: 'cx-card__sub', text: c.sub }) : null,
-              el('p', { html: inline(c.text) }),
-              c.meta?.length
-                ? el(
-                    'div',
-                    { class: 'cx-meta' },
-                    c.meta.map((m) => el('span', { text: m })),
-                  )
-                : null,
-              c.links?.length
-                ? el(
-                    'div',
-                    { class: 'cx-links' },
-                    c.links.map((l) => this.link(l.href, l.label, l.live)),
-                  )
-                : null,
-            ]),
-          ),
-        );
-
-      case 'timeline':
-        return el(
-          'div',
-          { class: 'cx-timeline' },
-          b.items.map((t) =>
-            el('div', { class: t.current ? 'cx-entry now' : 'cx-entry' }, [
-              el('h4', { text: t.title }),
-              el('div', { class: 'cx-entry__meta' }, [
-                el('span', { class: 'cx-entry__period', text: t.period }),
-                el('span', { text: t.sub }),
-              ]),
-              el(
-                'ul',
-                { class: 'cx-list' },
-                t.points.map((p) => el('li', { html: inline(p) })),
-              ),
-            ]),
-          ),
-        );
-
-      case 'chips':
-        return el('div', { class: 'cx-chips' }, [
-          el('div', { class: 'cx-chips__title', text: b.group }),
-          el(
-            'div',
-            { class: 'cx-chips__set' },
-            b.items.map((i) => el('span', { class: 'cx-chip', text: i })),
-          ),
-        ]);
-
-      case 'quote':
-        return el('blockquote', { class: 'cx-quote' }, [
-          el('p', { html: inline(b.text) }),
-          b.by ? el('cite', { text: `— ${b.by}` }) : null,
-        ]);
-
-      case 'cta': {
-        const link = el('a', {
-          class: b.kind === 'primary' ? 'btn btn--primary btn--sm' : 'btn btn--sm',
-          href: b.href,
-          ...(b.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
-          text: b.label,
-        });
-        // mailto: is a dead click for anyone on webmail, which is most of the
-        // business owners this sector is written for.
-        if (!b.href.startsWith('mailto:')) return el('div', { class: 'cx-cta' }, [link]);
-        const address = b.href.slice(7).split('?')[0];
-        const copy = el('button', { class: 'btn btn--sm cx-copy', type: 'button', text: 'Copy' }) as HTMLButtonElement;
-        copy.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(address);
-            copy.textContent = 'Copied';
-          } catch {
-            copy.textContent = address;
-          }
-          window.setTimeout(() => (copy.textContent = 'Copy'), 2200);
-        });
-        return el('div', { class: 'cx-cta' }, [link, copy]);
-      }
-    }
-  }
-
-  private link(href: string, label: string, live = false): HTMLElement {
-    return el(
-      'a',
-      { class: live ? 'cx-link cx-link--live' : 'cx-link', href, target: '_blank', rel: 'noopener noreferrer' },
-      [el('span', { html: live ? icons.play : icons.external }), el('span', { text: label })],
-    );
   }
 }

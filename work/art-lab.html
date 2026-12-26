@@ -1,0 +1,23 @@
+<h2>Keep the picture. Change the headline.</h2>
+<p>When I like an image but the headline is wrong, I want to fix the headline and keep the picture. That’s the idea behind my Art Lab.</p>
+<p>Choose an image model, write a prompt and take the result into a canvas editor. The text stays editable. I can move a line, change the contrast or add a vignette before I export a PNG. A gallery keeps the source material available for another pass.</p>
+<figure id="editor" class="type-demo" hidden>
+  <div class="sample-art">
+    <img src="/images/coast.webp" width="426" height="532" loading="lazy" alt="Three people on the beach at sunset in Daytona.">
+    <span>Last light</span>
+  </div>
+  <div class="type-controls" role="group" aria-labelledby="type-title">
+    <h3 id="type-title">Try a type layer</h3>
+    <label>Headline <input type="text" maxlength="32" value="Last light" autocomplete="off" spellcheck="false"></label>
+    <label>Vertical position<input type="range" min="14" max="86" value="32"></label>
+    <label>Image brightness<input type="range" min="30" max="135" value="80"></label>
+    <button class="quiet-link" type="button" data-reset>Reset sample</button>
+  </div>
+  <figcaption>Local example using a SkyRun editorial image. No image generation or upload.</figcaption>
+</figure>
+<h2>One workspace for several models</h2>
+<p>The generation tools connect to providers including OpenAI, Gemini and Hugging Face. I kept those calls on the server. Once the image arrives, type and filter changes happen directly in the browser, so a small edit doesn’t need another generation.</p>
+<figure>
+  <img width="1680" height="1024" src="/images/studio-prompt.webp" loading="lazy" alt="Art Lab with the prompt controls next to an image of the coast at golden hour.">
+  <figcaption>The development interface with sample editorial artwork loaded.</figcaption>
+</figure>

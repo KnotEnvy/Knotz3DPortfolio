@@ -115,3 +115,6 @@
 .terminal__input::placeholder {
   color: var(--text-faint);
 }
+
+.terminal__bar button { margin-left: auto; }
+.terminal__input:focus-visible { outline: 1px solid var(--signal); }

@@ -14,21 +14,7 @@ const STANDOFF = 82;
 
 export type Phase = 'idle' | 'travel' | 'engage' | 'node' | 'dossier' | 'complete';
 
-/**
- * The mission director: the answer to "what am I supposed to be doing?"
- *
- * The first draft of this site failed on exactly one thing. It was a beautiful
- * empty room. A visitor launched, flew in a straight line, saw a shape, and had
- * no idea whether they were meant to fly at it, past it, or around it — and the
- * ones who did not work it out simply closed the tab, which for a portfolio is
- * the only failure that counts.
- *
- * So progress is now a script, and it is the same script six times: fly toward
- * the node, fight what comes, break the node, read what it was protecting,
- * continue. There is exactly one objective at any moment, the HUD always names
- * it, and finishing it always hands over a chapter of the résumé. The visitor is
- * never deciding what to do — only how well to do it.
- */
+/** Each stage has one current objective, ending in a field note at the gate. */
 export class Director {
   phase: Phase = 'idle';
   /** Index of the sector currently being worked on. */
@@ -49,18 +35,7 @@ export class Director {
   private parked = false;
   private tmp = new THREE.Vector3();
 
-  /**
-   * Stall detection.
-   *
-   * The failure this exists to prevent, found by watching someone launch and do
-   * nothing: the ship flies itself to the first node, stops, and sits there
-   * forever being shot at, because the visitor never worked out that they can
-   * fire. That is precisely the non-gamer this site is aimed at, and the site's
-   * answer was a beautiful screensaver with no way out. So progress is watched,
-   * and if it stops the interface escalates — first a plain instruction, then
-   * automatic fire, then an explicit offer to skip the fight entirely. Nobody
-   * gets locked out of a résumé for being bad at a game they did not ask to play.
-   */
+  /** Offer a hint, automatic fire and finally a skip after a sustained stall. */
   private stall = 0;
   private assistFire = false;
   private assistSkip = false;
@@ -256,7 +231,7 @@ export class Director {
       code: def.code,
       name: def.name,
       subtitle: def.subtitle,
-      brief: this.mission.brief,
+      brief: this.objectiveDetail,
       index: this.targetIndex,
       total: sectors.length,
       color: def.color,
@@ -325,7 +300,7 @@ export class Director {
     }
     this.dropped.set(def.id, already + remaining);
 
-    this.objectiveTitle = broken ? 'Dossier recovered' : `${def.name} archive`;
+    this.objectiveTitle = broken ? 'Field note recovered' : `${def.name} archive`;
     this.objectiveDetail = broken
       ? 'Read it, then continue when you are ready'
       : 'Already decrypted — re-read it, then continue';
@@ -350,7 +325,7 @@ export class Director {
     this.phase = 'complete';
     this.parked = false;
     this.objectiveTitle = 'Transmission complete';
-    this.objectiveDetail = 'Every sector decrypted — fly it again or get in touch';
+    this.objectiveDetail = 'Uplink established';
     ship.barrier = this.route.length;
     bus.emit('complete', undefined);
   }
@@ -457,7 +432,7 @@ export class Director {
     // Arriving at a node that is already open. This used to roll straight on to
     // the next sector without stopping, which meant a returning visitor — or
     // anyone replaying the run — flew the entire corridor end to end and was
-    // shown not one word of the résumé it exists to deliver. Every sector now
+    // shown not one word of the field notes. Every sector now
     // ends the same way: the ship stops, and the dossier is handed back.
     if (node.decrypted && !this.dossierOpen && ship.distance >= barrier - 2.5) {
       this.openDossier(ship, false);

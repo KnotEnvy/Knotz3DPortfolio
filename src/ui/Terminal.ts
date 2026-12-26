@@ -1,7 +1,5 @@
-import { el, escapeHtml } from './dom';
+import { el, icons } from './dom';
 import { sectors, type SectorId } from '../data/sectors';
-import { profile } from '../data/profile';
-import { projects } from '../data/content';
 import type { GameState } from '../game/GameState';
 
 interface Command {
@@ -36,7 +34,7 @@ export class Terminal {
       music(on?: boolean): { on: boolean; track: string };
     },
   ) {
-    this.log = el('div', { class: 'terminal__log scroll' });
+    this.log = el('div', { class: 'terminal__log scroll', role: 'log' });
     this.input = el('input', {
       class: 'terminal__input',
       type: 'text',
@@ -56,6 +54,7 @@ export class Terminal {
       el('div', { class: 'terminal__bar' }, [
         el('span', { class: 'terminal__dot' }),
         el('span', { text: `signal terminal — v${__APP_VERSION__}` }),
+        el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close terminal', html: icons.close, onclick: () => this.toggle(false) }),
       ]),
       this.log,
       form,
@@ -86,12 +85,8 @@ export class Terminal {
 
     add({
       name: 'whoami',
-      help: 'who you are talking to',
-      run: () => {
-        this.print(`${profile.name} — ${profile.title}`, 'ok');
-        this.print(profile.location);
-        this.print(profile.tagline);
-      },
+      help: 'identify the current pilot',
+      run: () => this.print(`Pilot rank  ${this.state.rank}  /  ${this.state.xp} XP`, 'ok'),
     });
 
     add({
@@ -132,55 +127,19 @@ export class Terminal {
     });
 
     add({
-      name: 'projects',
-      help: 'list featured builds',
-      run: () => {
-        for (const p of projects) {
-          this.print(`  ${p.name}`, 'ok');
-          this.print(`    ${p.headline}`);
-          if (p.repo) this.printLink('    ', p.repo);
-        }
-      },
-    });
-
-    add({
       name: 'stack',
-      help: 'the tools I actually use',
+      help: 'how the game runs',
       run: () => {
-        this.print('AI       LLM apps, RAG, agents, evals, OpenAI / Anthropic / Gemini');
-        this.print('Web      TypeScript, React, Next.js, Node, Supabase, Prisma, Tailwind');
-        this.print('3D       Three.js, WebGL, GLSL, Rapier, PixiJS, Phaser');
-        this.print('Data     PostgreSQL, SQLite/FTS5, vector search, PostHog');
-        this.print('Ops      Docker, Vercel, Playwright, Vitest, Jest');
-      },
-    });
-
-    add({
-      name: 'contact',
-      help: 'how to reach me',
-      run: () => {
-        this.print(`email    ${profile.email}`, 'ok');
-        this.print(`phone    ${profile.phone}`, 'ok');
-        this.printLink('github   ', profile.github);
-        this.printLink('linkedin ', profile.linkedin);
-        this.printLink('cleaning ', profile.siteDazzle);
-      },
-    });
-
-    add({
-      name: 'hire',
-      help: 'the short version of the pitch',
-      run: () => {
-        this.print('> Most AI consultants have never had to make payroll.', 'ok');
-        this.print('  I own two operating businesses and write the software myself.');
-        this.print('  Automation, agents, internal tools, and sites that close.');
-        this.print(`  ${profile.email} — say what is slow and I will tell you if it is fixable.`);
+        this.print('Flight    TypeScript / fixed 60 Hz simulation');
+        this.print('Graphics  Three.js / WebGL 2 / GLSL');
+        this.print('Sound     Web Audio / real-time synthesis');
+        this.print('Saves     Local storage in this browser');
       },
     });
 
     add({
       name: 'brief',
-      help: 'switch to the written brief',
+      help: 'read all six field notes',
       run: () => {
         this.hooks.brief(true);
         this.toggle(false);
@@ -223,7 +182,7 @@ export class Terminal {
     add({
       name: 'dossier',
       args: '<sector>',
-      help: 'open a sector dossier without flying there',
+      help: 'open a sector’s field note',
       run: (args) => {
         const key = (args[0] ?? '').toLowerCase();
         const target = sectors.find((s) => s.id === key || s.name.toLowerCase().startsWith(key));
@@ -232,7 +191,7 @@ export class Terminal {
           return;
         }
         this.hooks.dossier(target.id);
-        this.print(`opening ${target.name} dossier`, 'ok');
+        this.print(`opening ${target.name} field note`, 'ok');
       },
     });
 
@@ -270,14 +229,6 @@ export class Terminal {
 
   private print(text: string, cls = ''): void {
     this.log.append(el('p', { class: cls, text }));
-    this.log.scrollTop = this.log.scrollHeight;
-  }
-
-  private printLink(prefix: string, href: string): void {
-    const p = el('p', {
-      html: `${escapeHtml(prefix)}<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(href)}</a>`,
-    });
-    this.log.append(p);
     this.log.scrollTop = this.log.scrollHeight;
   }
 
@@ -329,11 +280,13 @@ export class Terminal {
       e.preventDefault();
       this.historyIndex = Math.max(this.historyIndex - 1, -1);
       this.input.value = this.historyIndex === -1 ? '' : this.history[this.historyIndex];
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
+    } else if (e.key === 'Tab' && !e.shiftKey && this.input.value.trim()) {
       const partial = this.input.value.trim().toLowerCase();
       const match = [...this.commands.keys()].find((k) => k.startsWith(partial));
-      if (match) this.input.value = match + ' ';
+      if (match && this.input.value !== match + ' ') {
+        e.preventDefault();
+        this.input.value = match + ' ';
+      }
     }
   }
 
@@ -343,13 +296,14 @@ export class Terminal {
 
   toggle(force?: boolean): void {
     const next = force ?? !this.isOpen;
+    if (!next && this.root.contains(document.activeElement)) {
+      this.root.parentElement?.focus({ preventScroll: true });
+    }
     this.root.classList.toggle('on', next);
     this.root.setAttribute('aria-hidden', next ? 'false' : 'true');
     if (next) {
       this.state.unlock('terminal');
-      window.setTimeout(() => this.input.focus(), 60);
-    } else {
-      this.input.blur();
+      this.input.focus();
     }
   }
 }

@@ -24,66 +24,29 @@
   background: linear-gradient(180deg, rgba(4, 6, 12, 0.85), rgba(4, 6, 12, 0));
 }
 
-.brand {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  min-width: 0;
-}
-
 .brand__mark {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) skewX(-10deg);
+  font: 700 1rem var(--font-display);
+  letter-spacing: 0.16em;
 }
 
-.brand__role {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/*
- * The permanent contact CTA. It sits between the brand and the tool buttons so
- * it reads as part of the site's identity rather than as an advert, and it is
- * the one control that is never hidden, disabled or scrolled away.
- */
-.topbar__cta {
-  margin-left: auto;
+.exit {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.48rem 0.85rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 600;
-  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+  min-height: 2.75rem;
+  font: 600 0.94rem var(--font-display);
+  color: white;
+  white-space: nowrap;
 }
 
-.topbar__cta:hover {
-  background: var(--accent);
-  color: #04121a;
-  transform: translateY(-1px);
-  text-decoration: none;
-}
-
-.topbar__cta svg {
-  width: 0.95em;
-  height: 0.95em;
+.exit:hover {
+  color: var(--signal);
 }
 
 .toolbar {
+  margin-left: auto;
   display: flex;
   gap: 0.4rem;
 }
@@ -340,7 +303,7 @@
 /*
  * Shown only when the run has stalled. Someone who has not worked out that they
  * can shoot gets told, then gets automatic fire, then gets offered the chapter
- * outright — nobody is locked out of a résumé for being bad at a game.
+ * outright, so a stalled fight never blocks a field note.
  */
 .assist {
   display: none;
@@ -377,8 +340,7 @@
 
 /*
  * Six pips down the left edge: where you are, where you have been, how much is
- * left. A progress bar for a résumé — the visitor can see at a glance that this
- * has an end, which is most of why they keep going.
+ * left. A player can jump to any sector directly.
  */
 .spine {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
@@ -942,150 +904,75 @@
   position: fixed;
   inset: 0;
   z-index: 40;
-  display: grid;
-  place-items: center;
-  padding: calc(var(--safe-t) + 4.5rem) 1.25rem calc(var(--safe-b) + 1.5rem);
-  background: radial-gradient(120% 90% at 50% 0%, rgba(6, 12, 24, 0.72), rgba(3, 4, 9, 0.94) 70%);
-  backdrop-filter: blur(3px);
+  isolation: isolate;
   overflow-y: auto;
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  color: white;
+  text-align: center;
+  background: var(--void);
 }
 
-.boot.out {
-  opacity: 0;
-  transform: scale(1.04);
-  pointer-events: none;
-  visibility: hidden;
-}
-
-/* Faint perspective grid behind the title — the "we are inside a machine" cue. */
-.boot__grid {
+/* A frame from ORIGIN. Only Launch loads the full renderer. */
+.boot::before {
+  content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(140, 200, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(140, 200, 255, 0.055) 1px, transparent 1px);
-  background-size: 46px 46px;
-  mask-image: radial-gradient(70% 60% at 50% 42%, #000 20%, transparent 78%);
-  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(2, 8, 18, 0.92), rgba(2, 8, 18, 0.57) 32%, transparent 50%, transparent 67%, rgba(2, 8, 18, 0.85) 83%, #04050a 100%),
+    url(/images/signal.webp) center center / cover;
 }
 
-.boot__inner {
-  position: relative;
-  width: min(46rem, 100%);
-  /* Grid items default to min-width:auto, so without this the beats grid's
-     min-content width (~570px) forces the whole card wider than the viewport
-     and the hero gets clipped with no way to scroll to it. */
-  min-width: 0;
-  text-align: center;
-}
-
-.boot__eyebrow {
+.boot__sound {
+  position: absolute;
+  right: calc(var(--safe-r) + var(--hud-gap));
+  top: calc(var(--safe-t) + 0.7rem);
+  min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 1.1rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--hair);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--text-dim);
+  font: 600 0.94rem var(--font-display);
 }
 
-.boot__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--signal);
-  box-shadow: 0 0 10px var(--signal);
-  animation: bootPulse 2s ease-in-out infinite;
+.boot__sound svg { width: 1.12rem; height: 1.12rem; display: block; }
+.boot__sound:hover { color: var(--signal); }
+
+.boot .exit {
+  position: absolute;
+  top: calc(var(--safe-t) + 0.7rem);
+  left: calc(var(--safe-l) + var(--hud-gap));
 }
 
-@keyframes bootPulse {
-  50% {
-    opacity: 0.35;
-  }
+.boot__inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: calc(var(--safe-t) + max(4rem, 9vh)) max(var(--safe-r), 1rem) calc(var(--safe-b) + 5vh) max(var(--safe-l), 1rem);
 }
 
-.boot__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 8vw, 4.6rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
-  background: linear-gradient(180deg, #fff 30%, #9dc4d8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.boot__sub {
-  margin: 0.6rem 0 0;
-  font-family: var(--font-mono);
-  font-size: clamp(0.66rem, 1.8vw, 0.78rem);
+.boot__eyebrow {
+  margin: 0 0 2.2vh;
+  color: var(--signal);
+  font: 500 clamp(0.62rem, 1vw, 0.83rem) var(--font-mono);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--signal);
 }
 
-.boot__line {
-  width: 3.5rem;
-  height: 2px;
-  margin: 1.4rem auto;
-  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+.boot h1 {
+  margin: 0 auto;
+  width: min(54vw, 76vh, 52rem);
+  filter: drop-shadow(0 4px 24px rgba(77, 225, 193, 0.25));
 }
+
+.boot h1 svg { display: block; width: 100%; }
 
 .boot__pitch {
-  max-width: 34rem;
-  margin: 0 auto;
-  font-size: clamp(1rem, 2.4vw, 1.2rem);
-  line-height: 1.55;
-  color: var(--text);
-}
-
-.boot__beats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
-  gap: 0.7rem;
-  max-width: 44rem;
-  margin: 2rem auto 1.9rem;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-.boot__beat {
-  display: flex;
-  gap: 0.7rem;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--hair);
-  border-radius: var(--r-md);
-  background: rgba(10, 16, 28, 0.6);
-}
-
-.boot__beatnum {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  color: var(--signal);
-  padding-top: 0.15rem;
-}
-
-.boot__beat b {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.86rem;
-  margin-bottom: 0.15rem;
-}
-
-.boot__beat span {
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--text-dim);
+  font: 500 clamp(1rem, 1.7vw, 1.28rem) / 1.45 var(--font-display);
+  text-shadow: 0 1px 5px #000;
+  text-wrap: balance;
+  margin: 2.25vh auto 0;
 }
 
 .boot__actions {
@@ -1095,53 +982,43 @@
   gap: 0.7rem;
 }
 
-.boot__alt {
-  max-width: 30rem;
-  margin: 1rem auto 0;
-  font-size: 0.74rem;
-  line-height: 1.5;
-  color: var(--text-faint);
+.boot__actions .btn {
+  min-width: 11rem;
+  min-height: 3.2rem;
 }
 
-.boot__progress {
-  width: min(20rem, 70%);
-  height: 2px;
-  margin: 1.8rem auto 0.5rem;
-  background: rgba(255, 255, 255, 0.09);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.boot__progress i {
-  display: block;
-  width: 0;
-  height: 100%;
-  background: var(--signal);
-  box-shadow: 0 0 10px var(--signal);
-  transition: width 0.25s var(--ease);
-}
-
-.boot__status {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
+.boot__actions .btn:disabled { opacity: 0.72; cursor: progress; }
 
 .boot__hint {
-  margin: 1.4rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  color: var(--text-faint);
+  font: 400 clamp(0.68rem, 1vw, 0.82rem) / 1.65 var(--font-mono);
+  margin: 1.6rem auto 0;
+  text-wrap: balance;
+  color: #c0cedd;
+}
+
+@media (max-width: 620px) {
+  .boot__inner { padding-top: calc(var(--safe-t) + 15vh); }
+  .boot__eyebrow { letter-spacing: 0.12em; }
+  .boot h1 { width: min(85vw, 35rem); }
+  .boot__actions .btn { min-width: 0; font-size: 0.94rem; padding: 0.85rem 1.25rem; }
+  .boot__pitch { max-width: 25ch; }
+  .boot__hint { max-width: 31ch; margin-top: 1rem; }
+}
+
+@media (max-height: 540px) {
+  .boot__inner { padding-block: calc(1rem + var(--safe-t)) calc(0.8rem + var(--safe-b)); }
+  .boot__eyebrow { margin: 0 0 0.75rem; }
+  .boot h1 { width: min(78vw, 68vh); }
+  .boot__pitch { font-size: 0.9rem; }
+  .boot__actions .btn { min-height: 0; padding: 0.72rem 1rem; }
+  .boot__hint { margin-top: 0.5rem; }
 }
 
 /* ----------------------------------------------------------- mission card */
 
 .mcard {
   position: fixed;
-  inset: 0;
+  inset: calc(4.5rem + var(--safe-t)) 0 auto;
   z-index: 18;
   display: grid;
   place-items: center;
@@ -1150,7 +1027,7 @@
 }
 
 .mcard.on {
-  animation: mcardIn 3.6s var(--ease) forwards;
+  animation: mcardIn 3.2s var(--ease) forwards;
 }
 
 /*
@@ -1174,8 +1051,8 @@
 }
 
 .mcard__inner {
-  width: min(38rem, calc(100vw - 3rem));
-  padding: 1.6rem 2rem 1.8rem;
+  width: min(32rem, calc(100vw - 2rem));
+  padding: 0.6rem 1rem;
   text-align: center;
   background: linear-gradient(180deg, rgba(6, 10, 20, 0.9), rgba(6, 10, 20, 0.6));
   border-radius: var(--r-lg);
@@ -1190,49 +1067,24 @@
 }
 
 .card__counter {
-  margin-top: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.28em;
+  margin-top: 0.7rem;
+  font: 500 0.65rem var(--font-mono);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-faint);
-}
-
-.card__code {
-  margin-top: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.34em;
   color: var(--accent);
 }
 
 .card__name {
-  margin: 0.35rem 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 6vw, 3.1rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  margin: 0.4rem 0;
+  font: 700 clamp(1.4rem, 2.5vw, 1.9rem) / 1 var(--font-display);
+  letter-spacing: 0.02em;
   color: #fff;
-  text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 55%, transparent);
-}
-
-.card__sub {
-  margin-top: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-dim);
 }
 
 .card__brief {
-  max-width: 26rem;
-  margin: 0.9rem auto 1.2rem;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--text);
+  margin: 0 auto 0.6rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
 }
 
 /* --------------------------------------------------------- pause overlay */
@@ -1367,7 +1219,8 @@
  */
 .ov__body {
   flex: 1;
-  min-height: min(22rem, 50vh);
+  min-height: 0;
+  flex-basis: 25rem;
   overflow-y: auto;
   padding: 1.1rem 1.3rem;
   /* The achievement list runs past the fold; fade the cut so it reads as
@@ -1541,7 +1394,7 @@
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--hair);
   border-radius: var(--r-sm);
-  opacity: 0.45;
+  opacity: 0.8;
 }
 
 .record__item.on {
@@ -1640,7 +1493,7 @@
 /* Drops clear of the mission card while one is on screen — an achievement
    landing across the sector title reveal read as two things fighting. */
 .card-open .toasts {
-  top: calc(var(--safe-t) + 17rem);
+  top: calc(var(--safe-t) + 5rem);
 }
 
 /* And stands down entirely behind the pause dialog. */
@@ -1710,10 +1563,7 @@
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 900px) {
-  .topbar__ctaLabel {
-    display: none;
-  }
-  .brand__role {
+  .brand__mark {
     display: none;
   }
   .hint {
@@ -1766,4 +1616,62 @@
   .keys__row {
     grid-template-columns: 7rem 1fr;
   }
+}
+
+.ov__head .exit, .codex__head .exit {
+  margin-left: auto;
+  min-height: 2rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 620px), (max-height: 520px) {
+  .ov__panel { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem - var(--safe-t) - var(--safe-b)); }
+  .ov__head, .ov__body, .ov__foot { padding: 0.7rem; }
+  .ov__head { align-items: center; gap: 0.6rem; }
+  .ov__title { font-size: 1rem; }
+  .ov__tabs { padding: 0.25rem 0.6rem 0; }
+  .ov__tab { padding: 0.6rem 0.5rem; }
+  .ov__foot { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; }
+  .ov__foot .btn { white-space: normal; padding: 0.65rem 0.3rem; font-size: 0.8rem; margin: 0; }
+  .keys__row { grid-template-columns: 6rem 1fr; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  .ov__foot { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 1110px) {
+  /* Keep achievement cards out of the gun sight and objective banner. */
+  .toasts { top: auto; bottom: calc(var(--safe-b) + 9rem); right: var(--hud-gap); }
+  .toasts .toast:not(:last-child) { display: none; }
+  .card-open .toasts { top: auto; }
+}
+@media (pointer: coarse), (max-height: 520px) {
+  .toasts { display: none; }
+}
+
+.codex-open .hud, .codex-open .tc, .codex-open .toasts, .codex-open .topbar {
+  visibility: hidden;
+}
+@media (pointer: coarse) {
+  .hint { display: none; }
+  .spine__dot::after { content: ''; position: absolute; inset: -0.45rem; }
+}
+@media (max-width: 620px) {
+  .spine { gap: 1.25rem; }
+  .spine__dot::after { content: ''; position: absolute; inset: -0.55rem; }
+}
+@media (max-height: 520px) {
+  .topbar { padding-block: calc(0.1rem + var(--safe-t)) 0.1rem; }
+  .mcard, .hud__top { top: calc(3.2rem + var(--safe-t)); }
+  .hud__top { gap: 0.25rem; width: min(28rem, calc(100vw - 6rem)); }
+  .mcard__inner, .obj, .boss, .assist { padding-block: 0.35rem; }
+  .card__brief, .card__counter, .obj__detail, .obj__head, .boss__head, .tc__hint { display: none; }
+  .card__name { font-size: 1.25rem; }
+  .tc { padding-bottom: calc(var(--safe-b) + 4rem); }
+  .tc__boost { width: 3.5rem; height: 3.5rem; font-size: 0.55rem; }
+  .hud__bottom { flex-direction: row; align-items: end; }
+  .stats { min-width: 6rem; }
+  .flight { min-width: 7rem; }
+}
+@media (max-height: 540px) and (max-width: 560px) {
+  .boot__inner { padding-top: calc(var(--safe-t) + 3.6rem); }
 }

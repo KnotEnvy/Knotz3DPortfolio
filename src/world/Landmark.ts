@@ -120,7 +120,7 @@ function twin(color: number): Landmark {
     group.add(t);
   }
 
-  // Connecting bridge: the two businesses feed each other.
+  // A connecting bridge between the two towers.
   const bridgeGeo = track(new THREE.BoxGeometry(28, 0.6, 2.4));
   const bridge = new THREE.Mesh(bridgeGeo, glowMat(color, 0.6));
   bridge.position.y = 4;

@@ -75,10 +75,7 @@ interface Bolt {
  * writes into typed arrays and instance matrices.
  *
  * Second, **the player cannot lose.** Getting hit costs hull integrity, shakes
- * the camera and reddens the frame, and integrity knits back up on its own. A
- * client who came to read a résumé must never hit a game-over screen, and a
- * visitor who is bad at games must never be locked out of a chapter. The
- * pressure is real, the punishment is cosmetic.
+ * the camera and reddens the frame, and integrity knits back up on its own.
  *
  * Everything lives in *rail space*: an enemy is a distance ahead of the ship
  * plus an offset across the tube. That keeps hostiles inside the corridor, in

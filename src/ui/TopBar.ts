@@ -1,5 +1,4 @@
 import { el, icons } from './dom';
-import { profile } from '../data/profile';
 
 export interface TopBarHandlers {
   toggleSound(): boolean;
@@ -26,10 +25,10 @@ export class TopBar {
     this.briefBtn = el('button', {
       class: 'icon-btn',
       type: 'button',
-      'aria-label': 'Toggle written brief',
-      'aria-pressed': 'false',
+      'aria-label': 'Read field notes',
+      title: 'Field notes (B)',
       html: icons.doc,
-      onclick: () => this.syncBrief(handlers.toggleBrief()),
+      onclick: () => handlers.toggleBrief(),
     });
 
     const helpBtn = el('button', {
@@ -50,19 +49,8 @@ export class TopBar {
     });
 
     this.root = el('header', { class: 'topbar' }, [
-      el('div', { class: 'brand' }, [
-        el('span', { class: 'brand__mark', text: profile.name }),
-        el('span', { class: 'brand__role', text: profile.title }),
-      ]),
-      // The contact CTA is the only element on screen that never changes and
-      // never hides. Everything else on this site is a demonstration; this is
-      // the ask, and a visitor who loses interest two sectors in should still
-      // have it one click away.
-      el('a', {
-        class: 'topbar__cta',
-        href: `mailto:${profile.email}?subject=AI%20project%20enquiry`,
-        'aria-label': `Email ${profile.email}`,
-      }, [el('span', { html: icons.mail }), el('span', { class: 'topbar__ctaLabel', text: 'Hire me' })]),
+      el('a', { class: 'exit', href: './#signal', text: '← Portfolio' }),
+      el('span', { class: 'brand__mark', text: 'SIGNAL' }),
       el('nav', { class: 'toolbar', 'aria-label': 'Site controls' }, [helpBtn, terminalBtn, this.briefBtn, this.soundBtn]),
     ]);
 
@@ -72,11 +60,5 @@ export class TopBar {
   syncSound(muted: boolean): void {
     this.soundBtn.innerHTML = muted ? icons.mute : icons.sound;
     this.soundBtn.setAttribute('aria-pressed', String(!muted));
-  }
-
-  syncBrief(on: boolean): void {
-    this.briefBtn.setAttribute('aria-pressed', String(on));
-    this.briefBtn.innerHTML = on ? icons.game : icons.doc;
-    this.briefBtn.setAttribute('aria-label', on ? 'Return to the interactive portfolio' : 'Read the written brief');
   }
 }

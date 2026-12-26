@@ -1,7 +1,6 @@
 import { el, icons, hex } from './dom';
 import { ACHIEVEMENTS, type GameState } from '../game/GameState';
 import { sectors, type SectorId } from '../data/sectors';
-import { profile } from '../data/profile';
 
 export interface OverlayHandlers {
   resume(): void;
@@ -13,17 +12,6 @@ export interface OverlayHandlers {
 
 type Tab = 'controls' | 'sectors' | 'record';
 
-/**
- * The pause panel: controls, a sector index, and the achievement record.
- *
- * Two problems this solves. First, the keyboard hint fades after a few seconds
- * and there was previously no way to get it back — a visitor who tabbed away for
- * a minute came back to a game they no longer knew how to play. Second, a
- * dossier that had been dismissed was unreachable without flying the sector
- * again, which is an absurd thing to ask of someone who just wanted to re-read a
- * paragraph about your cleaning company. The sector index fixes both by making
- * every chapter one click away, always.
- */
 export class Overlay {
   readonly root: HTMLElement;
 
@@ -57,6 +45,8 @@ export class Overlay {
         class: 'ov__tab',
         type: 'button',
         role: 'tab',
+        id: `tab-${id}`,
+        'aria-controls': `panel-${id}`,
         text: label,
         onclick: () => this.select(id),
       }) as HTMLButtonElement;
@@ -75,10 +65,11 @@ export class Overlay {
             el('div', { class: 'ov__eyebrow', text: 'Paused' }),
             el('h2', { class: 'ov__title', text: 'SIGNAL' }),
           ]),
+          el('a', { class: 'exit', href: './#signal', text: '← Portfolio' }),
           this.closeBtn,
         ]),
         el('div', { class: 'ov__tabs', role: 'tablist' }, [this.tabs.controls, this.tabs.sectors, this.tabs.record]),
-        el('div', { class: 'ov__body' }, [this.panes.controls, this.panes.sectors, this.panes.record]),
+        el('div', { class: 'ov__body', tabindex: '0' }, [this.panes.controls, this.panes.sectors, this.panes.record]),
         el('footer', { class: 'ov__foot' }, [
           el('button', {
             class: 'btn btn--primary',
@@ -89,7 +80,7 @@ export class Overlay {
           el('button', {
             class: 'btn',
             type: 'button',
-            text: 'Read the written brief',
+            text: 'Field notes',
             onclick: () => {
               this.close();
               this.handlers.brief();
@@ -137,6 +128,14 @@ export class Overlay {
   }
 
   private onKeydown(e: KeyboardEvent): void {
+    if (e.target instanceof HTMLElement && e.target.matches('[role=tab]') && ['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+      e.preventDefault();
+      const ids = Object.keys(this.tabs) as Tab[];
+      const next = ids[(ids.indexOf(this.current) + (e.key === 'ArrowLeft' ? -1 : 1) + ids.length) % ids.length];
+      this.select(next);
+      this.tabs[next].focus();
+      return;
+    }
     if (e.key !== 'Tab') return;
     const items = this.focusables();
     if (items.length === 0) return;
@@ -182,7 +181,7 @@ export class Overlay {
       ]);
 
     return el('div', { class: 'ov__pane' }, [
-      el('p', { class: 'ov__lead', text: 'Fly the corridor, clear what gets in the way, break the node at the end of each sector. Every node you break opens a chapter of the résumé.' }),
+      el('p', { class: 'ov__lead', text: 'Flight is automatic. Steer around incoming fire and shoot through the shield and core at each gate to recover a field note.' }),
       el('div', { class: 'keys' }, [
         el('h3', { text: 'Mouse & keyboard' }),
         row(['Mouse'], 'Steer — the ship flies to your cursor'),
@@ -194,19 +193,19 @@ export class Overlay {
         el('h3', { text: 'Interface' }),
         row(['H'], 'This panel'),
         row(['Esc'], 'Close a panel / pause'),
-        row(['B'], 'Written brief'),
+        row(['B'], 'Field notes'),
         row(['M'], 'Mute'),
         row(['~'], 'Terminal'),
         el('h3', { text: 'Touch' }),
         el('p', { class: 'ov__note', text: 'Drag anywhere to fly. The guns fire on their own. Boost is the button in the bottom-right corner.' }),
       ]),
-      el('p', { class: 'ov__note', text: 'You cannot lose. Taking fire costs hull integrity, the frame goes red, and it repairs itself. Nothing in here will ever lock you out of the content.' }),
+      el('p', { class: 'ov__note', text: 'You cannot lose. Taking fire costs hull integrity, the frame goes red, and it repairs itself. You can read all six notes from this menu at any time.' }),
     ]);
   }
 
   private buildSectors(): HTMLElement {
     return el('div', { class: 'ov__pane' }, [
-      el('p', { class: 'ov__lead', text: 'Jump straight to any sector — including ones you have not flown to yet — or re-open a dossier you closed.' }),
+      el('p', { class: 'ov__lead', text: 'Choose a sector to fly there. Cleared sectors take you straight to the field note.' }),
       el(
         'div',
         { class: 'jump' },
@@ -253,7 +252,7 @@ export class Overlay {
           ]),
         ),
       ),
-      el('p', { class: 'ov__note', text: `Progress is stored in this browser only. ${profile.name} never sees it.` }),
+      el('p', { class: 'ov__note', text: 'Progress is stored in this browser only.' }),
     );
   }
 
@@ -262,6 +261,10 @@ export class Overlay {
     for (const k of Object.keys(this.tabs) as Tab[]) {
       this.tabs[k].classList.toggle('on', k === tab);
       this.tabs[k].setAttribute('aria-selected', String(k === tab));
+      this.tabs[k].tabIndex = k === tab ? 0 : -1;
+      this.panes[k].id = `panel-${k}`;
+      this.panes[k].setAttribute('role', 'tabpanel');
+      this.panes[k].setAttribute('aria-labelledby', `tab-${k}`);
       this.panes[k].hidden = k !== tab;
     }
     if (tab === 'record') this.renderRecord();
@@ -274,12 +277,6 @@ export class Overlay {
       if (!node) continue;
       const done = this.state.isDecrypted(s.id);
       const seen = this.state.hasVisited(s.id);
-      // Never "Locked". A hurried operator must be able to jump straight to
-      // UPLINK — the chapter that actually converts — without playing to it.
-      // "Jump ahead" was ambiguous on a first read — jump *to* this sector, or
-      // skip past its content? For a visitor whose whole reason to be here is
-      // the content, half of that reading is alarming. "Fly here" only means
-      // one thing.
       node.textContent = done ? 'Decrypted' : seen ? 'Reached' : 'Fly here';
       node.className = done ? 'jump__state done' : seen ? 'jump__state seen' : 'jump__state';
     }

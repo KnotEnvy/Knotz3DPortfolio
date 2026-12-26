@@ -1,15 +1,5 @@
 import type { SectorId } from './sectors';
 
-/**
- * Encounter design, one entry per sector.
- *
- * The whole point of this file is pacing. Each sector is a run-in with two
- * waves of resistance, then a locked node that holds the dossier. The visitor
- * always has exactly one objective, it is always visible in the HUD, and it
- * always resolves into a chapter of the résumé. Nobody has to wonder what to do
- * next, which was the single biggest problem with the free-flight draft.
- */
-
 export type EnemyKind = 'drone' | 'weaver' | 'lancer' | 'sentry';
 
 export interface WaveDef {
@@ -34,11 +24,6 @@ export interface MissionDef {
 
 export const missions: MissionDef[] = [
   {
-    // Deliberately the shortest and softest run-in on the route. Measured on the
-    // first build, a visitor flew for ninety seconds before reading a single
-    // sentence of the résumé; for a business owner evaluating a contractor that
-    // is most of the way to a closed tab. The first chapter now lands inside
-    // about forty seconds.
     sector: 'origin',
     lead: 185,
     nodeHp: 11,
@@ -54,7 +39,7 @@ export const missions: MissionDef[] = [
     lead: 300,
     nodeHp: 20,
     nodeName: 'LEDGER VAULT',
-    brief: 'Two operating companies behind this one. The vault is well defended.',
+    brief: 'Twin towers ahead. Keep moving as the lancers charge.',
     waves: [
       { at: 0.14, units: [{ kind: 'drone', count: 5 }], label: 'Clear the picket line' },
       { at: 0.52, units: [{ kind: 'lancer', count: 3 }, { kind: 'drone', count: 3 }], label: 'Break the charge run' },
@@ -87,7 +72,7 @@ export const missions: MissionDef[] = [
     lead: 350,
     nodeHp: 33,
     nodeName: 'ARCHIVE SPINE',
-    brief: 'Fifteen years of records, and something guarding all of them.',
+    brief: 'Listen for the kick drum as the sentries close in.',
     waves: [
       { at: 0.13, units: [{ kind: 'sentry', count: 4 }], label: 'Suppress the archive guns' },
       { at: 0.5, units: [{ kind: 'drone', count: 6 }, { kind: 'weaver', count: 4 }], label: 'Push through the screen' },

@@ -8,7 +8,7 @@ import { Route, TUBE_RADIUS, makePose } from './Route';
 /**
  * Per-sector set dressing.
  *
- * Six chapters of a résumé need to feel like six *places*, not one tunnel with
+ * Six sectors need to feel like six *places*, not one tunnel with
  * the accent colour swapped. Each sector's run-in is lined with structures drawn
  * from its own vocabulary — monoliths, towers, reactor arches, screen walls,
  * archive plates, antenna masts — so a returning visitor recognises where they
@@ -317,7 +317,7 @@ function propGeometries(form: SectorDef['form']): THREE.BufferGeometry[] {
         new THREE.OctahedronGeometry(9, 0),
         new THREE.CylinderGeometry(1.4, 5.5, 40, 5),
       ];
-    // VENTURES: towers and blocks. Two businesses, built upward.
+    // VENTURES: towers and blocks.
     case 'twin':
       return [slab(11, 7, 78, 4, Math.PI / 4), slab(13, 8, 62, 6), slab(20, 16, 30, 8, 0.2)];
     // THE FORGE: pressure vessels, coils and pipe racks.

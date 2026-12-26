@@ -31,3 +31,6 @@ dist-ssr
 _*.mjs
 _*.png
 _*.jpg
+
+# Blender creates bytecode for the shared illustration helpers.
+__pycache__/

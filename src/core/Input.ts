@@ -99,7 +99,9 @@ export class Input {
       const slot = KEYMAP[e.code];
       if (!slot) return;
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      // Space must not scroll the page or re-trigger a focused button.
+      if (document.documentElement.classList.contains('brief-mode') || e.defaultPrevented) return;
+      if (e.code === 'Space' && e.target instanceof HTMLElement && e.target.closest('a, button')) return;
+      // Space fires when flight has focus and still activates focused controls.
       if (e.code === 'Space') e.preventDefault();
       this.pressed[slot] = true;
       if (slot === 'left' || slot === 'right' || slot === 'up' || slot === 'down') this.usingPointer = false;

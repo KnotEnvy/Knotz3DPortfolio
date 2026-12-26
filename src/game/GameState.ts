@@ -3,11 +3,11 @@ import { save, type SaveData } from '../core/Save';
 import { sectors, totalShards, type SectorId } from '../data/sectors';
 
 export const RANKS = [
-  { at: 0, name: 'VISITOR' },
+  { at: 0, name: 'CADET' },
   { at: 120, name: 'OPERATOR' },
   { at: 320, name: 'ANALYST' },
   { at: 600, name: 'ARCHITECT' },
-  { at: 940, name: 'PARTNER' },
+  { at: 940, name: 'ACE' },
 ] as const;
 
 export const XP_PER_SHARD = 25;
@@ -26,12 +26,12 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'first-shard', name: 'Data Miner', note: 'Collected a data shard' },
   { id: 'streak-5', name: 'On A Roll', note: 'Five shards without stopping' },
   { id: 'decrypt-1', name: 'Decrypted', note: 'Cleared every shard in a sector' },
-  { id: 'ventures', name: 'Due Diligence', note: 'Read the ventures dossier' },
+  { id: 'ventures', name: 'Camera Crew', note: 'Opened the chase camera note' },
   { id: 'terminal', name: 'Console Cowboy', note: 'Opened the terminal' },
   { id: 'warp', name: 'Shortcut', note: 'Warped with a terminal command' },
   { id: 'all-sectors', name: 'Full Sweep', note: 'Visited all six sectors' },
   { id: 'completionist', name: 'Completionist', note: 'Collected every shard on the map' },
-  { id: 'brief', name: 'Straight To Business', note: 'Switched to the written brief' },
+  { id: 'brief', name: 'Field Guide', note: 'Opened the field notes in flight' },
   { id: 'first-blood', name: 'First Blood', note: 'Destroyed your first hostile' },
   { id: 'node-1', name: 'Codebreaker', note: 'Broke an encryption node' },
   { id: 'sharpshooter', name: 'Sharpshooter', note: 'Twenty-five hostiles destroyed' },
@@ -55,10 +55,7 @@ export class GameState {
   constructor() {
     this.data = save.load();
 
-    // Awarded for actually opening the dossier. It used to fire from visit(),
-    // which the mission director calls the moment the player starts flying
-    // toward the sector — so "Read the ventures dossier" could be earned
-    // without reading it, or even arriving.
+    // Reaching the gate and opening its field note are separate actions.
     bus.on('codex:open', ({ id }) => {
       if (id === 'ventures') this.unlock('ventures');
     });
@@ -210,8 +207,10 @@ export class GameState {
   }
 
   reset(): void {
+    const { muted, music } = this.data;
     save.clear();
-    this.data = save.load();
+    this.data = { ...save.load(), muted, music };
+    this.persist();
     bus.emit('xp:change', { xp: 0, level: 1, rank: RANKS[0].name, pct: 0 });
   }
 
