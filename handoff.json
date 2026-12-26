@@ -1,7 +1,7 @@
 {
   "$comment": "Update this record when a project, the approved public material or a deployment changes. Keep local checks and live verification separate.",
   "schemaVersion": 2,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "project": {
     "name": "Jay W. Snyder",
     "repository": "KnotEnvy/Knotz3DPortfolio",
@@ -24,14 +24,14 @@
     "linkedin": "https://www.linkedin.com/in/jay-snyder-3b1a9b1b1/"
   },
   "status": {
-    "summary": "Local rebuild with six project pages, original Coast Run arcade console, one-page PDF and a standalone SIGNAL game.",
-    "published": false,
-    "lastRecordedRelease": "The previous handoff recorded v3.1 on Vercel and GitHub Pages on 2026-09-25. This is historical information about the earlier site."
+    "summary": "Portfolio v4 is live on Vercel and GitHub Pages with six case studies, Coast Run, the standalone SIGNAL game and the downloadable profile.",
+    "published": true,
+    "lastRecordedRelease": "Version 4.0.0 was verified on both hosts on 2026-12-26 UTC."
   },
   "deployment": {
     "intendedHost": "Vercel",
     "productionUrl": "https://knotz3d-portfolio.vercel.app/",
-    "verified": false,
+    "verified": true,
     "config": {
       "file": "vercel.json",
       "framework": "vite",
@@ -45,10 +45,13 @@
         "url": "https://knotenvy.github.io/Knotz3DPortfolio/",
         "publishCommand": "npm run deploy",
         "branch": "gh-pages",
-        "verified": false
+        "verified": true,
+        "commit": "f9ac4d0d5b2dcb341f5da3fe8db66478dd4f159f"
       }
     },
-    "releaseNotes": "Vercel follows the configured production branch. The Pages mirror publishes separately. After a release, verify both hosts against the same revision and update the recorded state."
+    "releaseNotes": "Vercel follows main. The gh-pages branch contains the static build from the recorded source merge. Keep the two hosts in sync when publishing changes.",
+    "sourceMerge": "6cd5c07b76303edb7bd2d9d7de04cb756544ae6b",
+    "verifiedAt": "2026-12-26T00:39:49Z"
   },
   "commands": {
     "install": "npm ci",
@@ -134,8 +137,17 @@
           "agentic-browsing": 100
         }
       },
-      "links": "All 372 local asset and navigation references resolved. 21 external links returned HTTP 200. LinkedIn refused automated verification with HTTP 999.",
-      "published": false
+      "links": "All 372 local asset and navigation references resolved. 21 external links returned HTTP 200. LinkedIn refused automated verification with HTTP 999."
+    },
+    "liveVerification": {
+      "verifiedAt": "2026-12-26T00:39:49Z",
+      "version": "4.0.0",
+      "hosts": [
+        "Vercel",
+        "GitHub Pages"
+      ],
+      "filesPerHost": 103,
+      "result": "The files on each host matched the production ZIP byte for byte. Both hosts served the custom error document with HTTP 404 for a missing nested URL. The home page, six case studies, PDF, project feed, discovery files, sitemap and SIGNAL also passed through the regular public URLs. The return links target the correct home page sections on each host."
     }
   },
   "knownRisks": [
@@ -145,10 +157,5 @@
     "CSS order may differ between development and the production bundle. Check the built pages before publishing.",
     "Live project and profile URLs can change. LinkedIn restricts automated verification."
   ],
-  "openItems": [
-    {
-      "id": "release",
-      "item": "The rebuild has not been published. When a release is requested, verify the home page, nested projects, the downloadable profile, missing-page links, project feed and arcade return path on each host."
-    }
-  ]
+  "openItems": []
 }
